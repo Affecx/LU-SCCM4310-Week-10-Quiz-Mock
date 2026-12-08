@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake Revision Quiz · SCCM4310 Digital Systems</title>
+<style>
+:root{
+  --bg:#f6f6f3; --panel:#ffffff; --panel2:#efefea; --fg:#1b1c1e; --muted:#5d6168; --line:#d9d9d2;
+  --accent:#0b6e6e; --accent-fg:#ffffff; --focus:#d97706;
+  --ok:#1a7f37; --ok-bg:#e6f4ea; --bad:#b42318; --bad-bg:#fdecea; --warn-bg:#fff6e0; --warn:#8a5a00;
+  --code-bg:#f3f2ee; --code-fg:#24292f;
+  --t-kw:#a626a4; --t-fn:#3b63c9; --t-str:#3f8a3c; --t-num:#9a6400; --t-com:#6e7781; --t-const:#b05800; --t-obj:#00809d; --t-pre:#c7254e; --t-reg:#00809d; --t-dir:#a626a4; --t-lbl:#3b63c9;
+  --s1:#3b82c4; --s2:#7c5cc4; --s3:#c46a2b; --s4:#2b9a6e; --s5:#c43b6a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --panel:#1b1e23; --panel2:#23272d; --fg:#e8e9eb; --muted:#a1a7b0; --line:#343941;
+    --accent:#4fb8b2; --accent-fg:#0d1214; --focus:#f6ad55;
+    --ok:#56d17a; --ok-bg:#16301f; --bad:#ff7b72; --bad-bg:#3a1a1a; --warn-bg:#352a12; --warn:#f2c46d;
+    --code-bg:#15181c; --code-fg:#d7dae0;
+    --t-kw:#c678dd; --t-fn:#61afef; --t-str:#98c379; --t-num:#d19a66; --t-com:#7f848e; --t-const:#e5c07b; --t-obj:#56b6c2; --t-pre:#e06c75; --t-reg:#56b6c2; --t-dir:#c678dd; --t-lbl:#61afef;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --panel:#1b1e23; --panel2:#23272d; --fg:#e8e9eb; --muted:#a1a7b0; --line:#343941;
+  --accent:#4fb8b2; --accent-fg:#0d1214; --focus:#f6ad55;
+  --ok:#56d17a; --ok-bg:#16301f; --bad:#ff7b72; --bad-bg:#3a1a1a; --warn-bg:#352a12; --warn:#f2c46d;
+  --code-bg:#15181c; --code-fg:#d7dae0;
+  --t-kw:#c678dd; --t-fn:#61afef; --t-str:#98c379; --t-num:#d19a66; --t-com:#7f848e; --t-const:#e5c07b; --t-obj:#56b6c2; --t-pre:#e06c75; --t-reg:#56b6c2; --t-dir:#c678dd; --t-lbl:#61afef;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--panel);padding:.5rem 1rem;z-index:50}
+.skip:focus{left:.5rem}
+header.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-inner{max-width:980px;margin:0 auto;padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.brand{font-weight:700;font-size:1.05rem;margin:0}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+nav.tabs{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto}
+button{font:inherit;color:inherit}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.45rem .85rem;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+.btn.danger{color:var(--bad)}
+.btn[aria-current="page"],.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.small{padding:.2rem .55rem;font-size:.85rem}
+main{max-width:980px;margin:0 auto;padding:1rem}
+h1,h2,h3{line-height:1.25}
+h2{font-size:1.25rem;margin:.2rem 0 .6rem}
+h3{font-size:1.05rem;margin:1rem 0 .4rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin:0 0 1rem}
+.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.spacer{flex:1}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9em;background:var(--code-bg);color:var(--code-fg);padding:.05em .3em;border-radius:4px}
+pre.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.86rem;line-height:1.45;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem;overflow:auto;margin:.4rem 0 .8rem;tab-size:4}
+pre.code code{background:none;padding:0;font-size:inherit}
+.t-kw{color:var(--t-kw);font-weight:600}.t-fn{color:var(--t-fn)}.t-str{color:var(--t-str)}.t-num{color:var(--t-num)}.t-com{color:var(--t-com);font-style:italic}.t-const{color:var(--t-const)}.t-obj{color:var(--t-obj)}.t-pre{color:var(--t-pre)}.t-reg{color:var(--t-reg)}.t-dir{color:var(--t-dir)}.t-lbl{color:var(--t-lbl)}
+textarea.editor{width:100%;min-height:15rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.45;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--line);border-radius:8px;padding:.7rem;tab-size:4;resize:vertical}
+input[type=text]{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.3rem .5rem;min-width:10rem}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin:0 0 1rem}
+.qhead{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.5rem;margin-bottom:.7rem}
+.qhead h2{margin:0}
+.chip{display:inline-block;font-size:.78rem;border-radius:999px;padding:.05rem .55rem;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.sec1{border-left:5px solid var(--s1)}.sec2{border-left:5px solid var(--s2)}.sec3{border-left:5px solid var(--s3)}.sec4{border-left:5px solid var(--s4)}.sec5{border-left:5px solid var(--s5)}
+.prompt{margin:.2rem 0 .7rem}
+fieldset.opts{border:0;margin:0;padding:0}
+.instr{font-weight:600;margin:.2rem 0 .5rem}
+label.opt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;margin:.35rem 0;cursor:pointer;background:var(--panel)}
+label.opt input{margin-top:.25rem;flex:none;width:1.05rem;height:1.05rem}
+label.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+label.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+label.opt .why{display:block;font-size:.88rem;color:var(--muted);margin-top:.15rem}
+label.opt .tag{display:block;font-size:.78rem;font-weight:700}
+label.opt.ok .tag{color:var(--ok)} label.opt.bad .tag{color:var(--bad)}
+.feedback{border-radius:8px;padding:.55rem .75rem;margin:.7rem 0;font-weight:600}
+.feedback.full{background:var(--ok-bg);color:var(--ok)}
+.feedback.part{background:var(--warn-bg);color:var(--warn)}
+.feedback.zero{background:var(--bad-bg);color:var(--bad)}
+.feedback .sub{display:block;font-weight:400;color:var(--fg);font-size:.92rem}
+.explain{border-top:1px dashed var(--line);margin-top:.8rem;padding-top:.4rem}
+.explain blockquote{margin:.5rem 0;padding:.4rem .75rem;border-left:4px solid var(--accent);background:var(--panel2);border-radius:0 6px 6px 0}
+.note{background:var(--warn-bg);color:var(--fg);border-radius:8px;padding:.5rem .75rem;margin:.5rem 0}
+.note strong{color:var(--warn)}
+details.mine{border:1px solid var(--line);border-radius:8px;padding:.35rem .7rem;margin:.6rem 0;background:var(--panel2)}
+details.mine summary{cursor:pointer;font-weight:600}
+details.mine dl{margin:.4rem 0}
+details.mine dt{font-weight:600;margin-top:.3rem}
+details.mine dd{margin:0 0 .2rem 0}
+.traces{list-style:none;padding:0;margin:.3rem 0}
+.traces li{border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;margin:.4rem 0}
+.traces li.ok{border-color:var(--ok);background:var(--ok-bg)} .traces li.bad{border-color:var(--bad);background:var(--bad-bg)}
+.traces .hint{font-size:.82rem;color:var(--muted);margin-left:.4rem}
+.traces .res{display:block;font-size:.9rem;margin-top:.25rem}
+.rubric label{display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0}
+.rubric input{margin-top:.3rem}
+.subhead{font-weight:700;margin:.8rem 0 .3rem;font-size:.95rem}
+/* drag and drop */
+.asm-img{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.35;background:var(--code-bg);color:var(--code-fg);border:2px solid var(--line);border-radius:6px;padding:.6rem .4rem;overflow:auto;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.asm-img .cap{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.78rem;color:var(--muted);padding:0 .4rem .4rem;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.ln{display:flex;align-items:center;min-height:1.75rem;white-space:pre}
+.lnno{display:inline-block;width:2.2rem;text-align:right;padding-right:.7rem;color:var(--muted);user-select:none;flex:none}
+.gap{font-family:inherit;font-size:inherit;display:inline-flex;align-items:center;gap:.4rem;min-width:14rem;min-height:1.6rem;padding:.05rem .5rem .05rem .15rem;border:2px dashed var(--muted);border-radius:6px;background:var(--panel);cursor:pointer;text-align:left;color:var(--code-fg)}
+.gap .gapno{display:inline-block;min-width:1.4rem;text-align:center;background:var(--accent);color:var(--accent-fg);border-radius:4px;font-weight:700;font-size:.78rem;padding:0 .25rem}
+.gap .gapempty{color:var(--muted);font-style:italic}
+.gap.filled{border-style:solid;border-color:var(--accent)}
+.gap.over{background:var(--warn-bg);border-color:var(--focus)}
+.gap.ok{border-color:var(--ok);background:var(--ok-bg)} .gap.bad{border-color:var(--bad);background:var(--bad-bg)}
+.gap .corr{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.78rem;color:var(--ok);margin-left:.4rem}
+.pool{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0;padding:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--panel2);min-height:3rem}
+.block{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--code-bg);color:var(--code-fg);cursor:grab;touch-action:none;user-select:none}
+.block[aria-pressed="true"]{outline:3px solid var(--focus);outline-offset:1px}
+.block.dragging{opacity:.4}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:.95}
+.blocklist{list-style:none;padding:0}
+.blocklist li{margin:.3rem 0}
+/* mock */
+.exambar{position:sticky;top:0;z-index:15;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin-bottom:.8rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem}
+.timer.low{color:var(--bad)}
+.qnav{display:flex;flex-wrap:wrap;gap:.3rem;margin:.2rem 0 .8rem}
+.qnav .btn{min-width:2.4rem;padding:.3rem .4rem;text-align:center}
+.qnav .btn.answered{border-color:var(--accent);border-width:2px}
+.qnav .btn.flag{text-decoration:underline wavy var(--focus)}
+.qnav .btn.st-full{background:var(--ok-bg);border-color:var(--ok)} .qnav .btn.st-part{background:var(--warn-bg)} .qnav .btn.st-zero{background:var(--bad-bg);border-color:var(--bad)}
+.cumbar{margin:1rem 0 2.2rem}
+.cumtrack{display:flex;height:2.2rem;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel2)}
+.cumseg{position:relative;border-right:2px solid var(--panel);overflow:hidden}
+.cumseg:last-child{border-right:0}
+.cumfill{position:absolute;left:0;top:0;bottom:0}
+.cumseg .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:var(--fg);text-shadow:0 0 3px var(--panel)}
+.cumticks{position:relative;height:1.3rem;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cumticks span{position:absolute;transform:translateX(-50%);top:.2rem}
+.big{font-size:2rem;font-weight:800}
+/* flashcards */
+.card3d{width:100%;min-height:14rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:1.2rem 1.4rem;text-align:left;cursor:pointer;display:block}
+.card3d .side{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.card3d .front{font-size:1.25rem;font-weight:650;margin:.5rem 0}
+.card3d .back{font-size:1rem;margin:.6rem 0 0}
+.card3d.known{border-color:var(--ok)}
+.kbd{font-family:ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3rem;font-size:.8rem}
+@media (max-width:640px){ .gap{min-width:9rem} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <p class="brand">Snake Revision Quiz<small>SCCM4310 Digital Systems · practice for the Week 10 in-lab quiz</small></p>
+    <nav class="tabs" aria-label="Modes">
+      <button class="btn" data-view="mock" type="button">Mock exam</button>
+      <button class="btn" data-view="practice" type="button">Practice by stage</button>
+      <button class="btn" data-view="flash" type="button">Flashcards</button>
+      <button class="btn" data-view="progress" type="button">Progress</button>
+      <button class="btn" id="themeBtn" type="button">Theme: auto</button>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<p id="live" class="sr-only" aria-live="polite"></p>
+
+<script>
+'use strict';
+/* =====================================================================
+   QUESTION BANK
+   Every question is based only on the assignment brief, the Week 7/8 lab
+   material and the quiz page as summarised in the build prompt.
+   Inline code in text fields is written between ~tildes~.
+   ===================================================================== */
+
+/* Marks per slot. The source gives marks per SECTION only (7/18/7/6/12);
+   the split inside a section is an assumption and is stated in the UI. */
+const SLOT_MARKS = {1:2, 2:1, 3:2, 4:1, 5:1, 6:6, 7:6, 8:6, 9:4, 10:3, 11:6, 12:4, 13:8};
+const SECTIONS = [
+  {n:1, name:'Stage 1 (part 1)', slots:[1,2,3,4,5], marks:7,  kind:'Multi-select and single-answer MCQs'},
+  {n:2, name:'Stage 1 (part 2)', slots:[6,7,8],     marks:18, kind:'CodeRunner (write C)'},
+  {n:3, name:'Stage 2',          slots:[9,10],      marks:7,  kind:'CodeRunner'},
+  {n:4, name:'Stage 3',          slots:[11],        marks:6,  kind:'Drag and drop onto image (ARM assembly)'},
+  {n:5, name:'Stage 4',          slots:[12,13],     marks:12, kind:'Multi-select MCQ and CodeRunner'}
+];
+
+const MINE = {
+  direction: {title:'Direction convention', yours:`Now matches the brief (fixed 2026-12-04, commit ~ca230aa~): 1 = down (~y++~), 3 = up (~y--~), A = ~(head_dir + 3) % 4~, B = ~(head_dir + 1) % 4~. Your variable is called ~head_dir~, not ~direction~.`, brief:`1 = down (y+1), 3 = up (y−1). Button A turns left: ~(direction + 3) % 4~. Button B turns right: ~(direction + 1) % 4~.`},
+  debounce:  {title:'Turn debounce', yours:`Keeps only the last press each tick in ~last_pressed~ (0/1/2).`, brief:`A global boolean ~button_pressed~ is set true on a press and reset only after the snake completes the turn; while it is true further presses are ignored.`},
+  drawing:   {title:'Drawing', yours:`Calls ~uBit.display.clear()~ and redraws the whole snake every tick, so you never had bug 3.`, brief:`~display_snake()~ draws only the new head and erases the old tail stored in ~snake[MAX_LENGTH]~.`},
+  data:      {title:'Data layout', yours:`Uses ~struct pixel_struct~ and ~snake_struct { body[MAX_LENGTH]; length; }~.`, brief:`~struct pixel snake[MAX_LENGTH + 1];~ plus a separate global ~int current_length~.`},
+  pause:     {title:'Pause', yours:`Now matches the brief (A+B listener and a ~game_paused~ switch).`, brief:`Listener on ~MICROBIT_ID_BUTTON_AB~; global ~bool game_paused = false~ toggled on each press; ~main~ pauses and resumes accordingly. In Stage 4 autoplay overrides it.`}
+};
+
+const TEMPLATE_HEAD = `#include "MicroBit.h"
+MicroBit uBit;
+const int MAX_LENGTH = 4;
+int sleep_period = 400;
+int direction = 0;          // 0 = right, 1 = down, 2 = left, 3 = up
+struct pixel { int x, y; };
+// [0]..[MAX_LENGTH-1] visible; [MAX_LENGTH] = previous tail position
+struct pixel snake[MAX_LENGTH + 1];`;
+
+const S1_GLOBALS = TEMPLATE_HEAD + `
+int current_length = 1;
+struct pixel apple;
+int sleep_reduction = 25;
+int sleep_minimum = 100;    // value assumed: the brief names it but gives no value
+int apples_eaten = 0;       // name assumed: the brief does not name this counter`;
+
+const TEMPLATE_FUNCS = `void initialize_snake(struct pixel new_head) {
+    int i;
+    snake[0] = new_head;
+    for (i = 1; i < MAX_LENGTH + 1; i++) { snake[i].x = -1; snake[i].y = -1; }
+}
+
+void move_snake(struct pixel new_head) {
+    int i;
+    for (i = MAX_LENGTH; i > 0; i--) snake[i] = snake[i - 1];
+    snake[0] = new_head;
+}
+
+void display_snake() {
+    if (snake[0].x >= 0 && snake[0].y >= 0)
+        uBit.display.image.setPixelValue(snake[0].x, snake[0].y, 15);        // head on
+    if (snake[MAX_LENGTH].x >= 0 && snake[MAX_LENGTH].y >= 0)
+        uBit.display.image.setPixelValue(snake[MAX_LENGTH].x, snake[MAX_LENGTH].y, 0); // tail off
+}`;
+
+const CITE = {
+  methods: `Quiz page: students must "be familiar with the MicroBit methods mentioned in the document". Brief, Stage 1 required methods: uBit.display.clear(), scroll(), setDisplayMode(), image.setPixelValue(), uBit.init(), uBit.messageBus.listen(), uBit.sleep(), microbit_random(N).`,
+  direction: `Week 7 lab, Task 3: add int direction = 0; straight after sleep_period. 0 = right (x+1), 1 = down (y+1), 2 = left (x−1), 3 = up (y−1); (0,0) is top-left. Button A turns left (direction − 1), button B turns right (direction + 1), both modulo 4.`,
+  data: `Brief, Stage 1: the snake is an array of struct pixel with integer members x and y; initial length 1, stored in int current_length; the apple is one struct pixel, brighter than the snake.`,
+  template: `Week 7 template: "MAX_LENGTH + 1 elements: [0]..[MAX_LENGTH-1] visible; [MAX_LENGTH] holds the previous tail position, which is erased when the snake moves." Students must keep the headers of all template functions.`,
+  async: `Brief, Stage 1: turning must be asynchronous, using event listeners and handlers for buttons A and B: uBit.messageBus.listen(MICROBIT_ID_BUTTON_A, MICROBIT_BUTTON_EVT_CLICK, handler), and the same for B.`,
+  eat: `Brief, Stage 1: when the snake eats the apple its length increases by 1 up to MAX_LENGTH = 4, a new apple appears on any of the 25 pixels, and sleep_period (start 400) decreases by sleep_reduction = 25 but never below sleep_minimum.`,
+  gameover: `Brief, Stage 1: hitting a border scrolls the number of apples eaten and ends the game; the reset button on the back restarts it (no handler needed).`,
+  bugs: `Brief, Stage 1 known bugs: (1) the apple can appear on the body and become invisible; (2) pressing the same button twice quickly turns the snake 180° through its body; (3) a length-4 snake chasing its tail gradually disappears.`,
+  bug1: `Brief, Stage 2: convert body pixels to 0–24 with n = 5*y + x, choose at random from the cells the snake is not on (generating random numbers until one is valid is not allowed), convert back with x = n % 5, y = n / 5.`,
+  bug2: `Brief, Stage 2: a global boolean button_pressed is set true on a press and reset only after the snake completes a turn; while it is true, more presses are ignored.`,
+  bug3: `Brief, Stage 2: revisit the tail-erasing conditions in display_snake().`,
+  sound: `Brief, Stage 2: uBit.audio.setVolume(255) straight after uBit.init(); uBit.audio.soundExpressions.play("giggle") when the snake eats an apple; play("sad") when it hits a border.`,
+  pause: `Brief, Stage 2: a listener and handler for MICROBIT_ID_BUTTON_AB; global boolean game_paused starts false; each A+B press switches it, and main pauses and resumes accordingly.`,
+  asm: `Brief, Stage 3 / Week 8 lab: save as empty_cells.S; add .syntax unified, .type empty_cells, %function and .global empty_cells; remove .text and the whole _start section. Arguments in r0–r3; return with bx lr, or push {…, lr} / pop {…, pc} if r4 and above are used. Each element is two 4-byte words: stride 8.`,
+  start: `Brief, Stage 3: CPUlator program with a .word coordinate array (e.g. 2,2, 3,2, 4,2), a .word length (e.g. 3) and .space 100 for 25 output words. _start loads the array address into r0, the length into r1, the output address into r2, then calls empty_cells with bl.`,
+  stage4: `Brief, Stage 4: uBit.messageBus.listen(MICROBIT_ID_LOGO, MICROBIT_BUTTON_EVT_CLICK, handler); touching the logo switches autoplay on and off; autoplay overrides pause (A+B cannot pause while autoplay is on); a new C function, called while autoplay is on, updates direction from where the apple is.`,
+  lecturer: `Lecturer: questions take the form "How did you do this? Is this a better way? How would you extend that?"`
+};
+const AMBIG_LEN = `The brief does not say how ~current_length~ feeds into ~move_snake()~ / ~display_snake()~ (the template uses ~MAX_LENGTH~ throughout). Questions here use the template functions exactly as given.`;
+const AMBIG_SPLIT = `The source gives marks per section only; the split between questions inside a section is assumed.`;
+const AMBIG_AUTOPLAY = `The brief's Stage 4 text also says "a boolean variable named ~game_paused~" for autoplay. That is ambiguous and probably a copy-paste error; this site uses a separate flag (~autoplay~).`;
+const AMBIG_HANDLER = `Handler signature ~void name(MicroBitEvent e)~ is the standard CODAL form; the brief does not spell it out, and the handler names here are not from the brief.`;
+
+/* helpers to keep the bank compact */
+const mc = (id, slot, type, prompt, opts, x) => Object.assign({id, slot, type, marks:SLOT_MARKS[slot], prompt,
+  options: opts.map(([t, ok, why]) => ({t, ok, why}))}, x);
+const tr = (q, fmt, ans, m) => ({q, fmt, ans: [].concat(ans), m: m || 1});
+const rb = (t, m) => ({t, m: m || 1});
+
+const BANK = [
+/* ---------------- Slot 1: multi-select, 2 marks ---------------- */
+mc('q1a', 1, 'multi', `Which of these are MicroBit methods that the Stage 1 brief lists as required?`, [
+  [`~uBit.display.scroll()~`, true],
+  [`~uBit.messageBus.listen()~`, true],
+  [`~microbit_random(N)~`, true],
+  [`~uBit.display.image.setPixelValue()~`, true],
+  [`~uBit.buttonA.isPressed()~`, false, `Polling is synchronous; the brief requires listeners, and isPressed() is not in its method list.`],
+  [`~uBit.display.print()~`, false, `Not in the brief's list of required methods.`]
+], {explain:`The full required list is ~uBit.display.clear()~, ~uBit.display.scroll()~, ~uBit.display.setDisplayMode()~, ~uBit.display.image.setPixelValue()~, ~uBit.init()~, ~uBit.messageBus.listen()~, ~uBit.sleep()~ and ~microbit_random(N)~.`, cite:CITE.methods}),
+
+mc('q1b', 1, 'multi', `According to the course material, which of these button events exist in CODAL?`, [
+  [`~MICROBIT_BUTTON_EVT_CLICK~`, true],
+  [`~MICROBIT_BUTTON_EVT_LONG_CLICK~`, true],
+  [`~MICROBIT_BUTTON_EVT_HOLD~`, true],
+  [`~MICROBIT_BUTTON_EVT_DOUBLE_CLICK~`, true],
+  [`~MICROBIT_BUTTON_EVT_PRESS~`, false, `Not one of the events in the material (DOWN, UP, CLICK, LONG_CLICK, HOLD, DOUBLE_CLICK).`],
+  [`~MICROBIT_BUTTON_EVT_TRIPLE_CLICK~`, false, `Not one of the events in the material.`]
+], {explain:`The events listed are ~EVT_DOWN~, ~EVT_UP~, ~EVT_CLICK~, ~EVT_LONG_CLICK~, ~EVT_HOLD~ and ~EVT_DOUBLE_CLICK~. The assignment registers ~MICROBIT_BUTTON_EVT_CLICK~.`, cite:CITE.async}),
+
+mc('q1c', 1, 'multi', `Which statements match the Stage 1 brief's data design?`, [
+  [`The snake is an array of ~struct pixel~ with integer members ~x~ and ~y~.`, true],
+  [`The initial length is 1, stored in ~int current_length~.`, true],
+  [`The apple is a single ~struct pixel~ drawn brighter than the snake.`, true],
+  [`~direction~ is a global ~int~: 0 = right, 1 = down, 2 = left, 3 = up.`, true],
+  [`The snake is a struct holding a ~body[]~ array and a ~length~ member.`, false, `Not the brief's layout: it uses a plain struct pixel array plus a separate int current_length.`],
+  [`The apple is stored as one ~int~ from 0 to 24.`, false, `0–24 numbering is Stage 2's way of choosing a free cell; the apple itself is a struct pixel.`]
+], {explain:`The brief fixes the data: ~struct pixel snake[MAX_LENGTH + 1]~, ~int current_length~ (starts at 1), a ~struct pixel~ apple, and a global ~direction~.`, cite:CITE.data, mine:['data','direction']}),
+
+/* ---------------- Slot 2: single, 1 mark (direction) ---------------- */
+mc('q2a', 2, 'single', `The head is at (2, 2) and ~direction~ is 1. Where is the head after the next move?`, [
+  [`(2, 3)`, true],
+  [`(2, 1)`, false, `That is direction 3 (up, y−1).`],
+  [`(3, 2)`, false, `That is direction 0 (right, x+1).`],
+  [`(1, 2)`, false, `That is direction 2 (left, x−1).`]
+], {explain:`Direction 1 is down, which is y+1 because (0, 0) is the top-left of the display.`, cite:CITE.direction, mine:['direction']}),
+
+mc('q2b', 2, 'single', `~direction~ is 0 (right) and button A is clicked once (Stage 1, no debounce). What is ~direction~ now?`, [
+  [`3`, true],
+  [`1`, false, `That is a right turn, which is button B.`],
+  [`−1`, false, `The brief wraps modulo 4: (0 + 3) % 4 = 3, never negative.`],
+  [`2`, false, `That is a 180° reversal, not a single left turn.`]
+], {explain:`Button A turns left: ~direction = (direction + 3) % 4~, so 0 becomes 3 (up).`, cite:CITE.direction, mine:['direction']}),
+
+mc('q2c', 2, 'single', `Which statement implements button B (turn right) with wrap-around?`, [
+  [`~direction = (direction + 1) % 4;~`, true],
+  [`~direction = (direction + 3) % 4;~`, false, `That is button A (turn left).`],
+  [`~direction = (direction - 1) % 4;~`, false, `Turns left, and in C (0 − 1) % 4 is −1, an invalid direction.`],
+  [`~direction++;~`, false, `No wrap: after 3 it becomes 4, which is not a direction.`]
+], {explain:`B increases direction by 1, modulo 4: 0→1→2→3→0.`, cite:CITE.direction, mine:['direction']}),
+
+mc('q2d', 2, 'single', `The head is at (2, 0) and ~direction~ is 3. What happens on the next move?`, [
+  [`The head would go to (2, −1), past the top border: the game ends and the number of apples eaten scrolls.`, true],
+  [`The head wraps round to (2, 4).`, false, `The brief has no wrap-around; hitting a border ends the game.`],
+  [`The head moves to (2, 1).`, false, `That is direction 1 (down).`],
+  [`The snake turns automatically to stay on the display.`, false, `Nothing turns the snake in Stage 1 except the buttons.`]
+], {explain:`Direction 3 is up (y−1). From y = 0 that leaves the display, which is game over.`, cite:CITE.gameover, mine:['direction']}),
+
+/* ---------------- Slot 3: multi, 2 marks (template) ---------------- */
+mc('q3a', 3, 'multi', `Why does the template declare ~struct pixel snake[MAX_LENGTH + 1]~ rather than ~[MAX_LENGTH]~?`, [
+  [`~snake[MAX_LENGTH]~ holds the previous tail position.`, true],
+  [`It lets ~display_snake()~ switch the old tail pixel off after a move.`, true],
+  [`The extra element stores the apple.`, false, `The apple is a separate struct pixel.`],
+  [`It lets the snake grow to length 5.`, false, `Only [0]..[MAX_LENGTH−1] are visible; the maximum length is MAX_LENGTH = 4.`],
+  [`It is an end marker, like the null character at the end of a string.`, false, `Nothing scans for an end marker; (−1, −1) only marks unused elements.`]
+], {explain:`~move_snake()~ shifts the old last visible element into ~snake[MAX_LENGTH]~; ~display_snake()~ then writes 0 to that pixel.`, cite:CITE.template, mine:['drawing','data']}),
+
+mc('q3b', 3, 'multi', `Which statements about the template's ~initialize_snake()~ are true?`, [
+  [`It stores ~new_head~ in ~snake[0]~.`, true],
+  [`It sets ~snake[1]~ to ~snake[MAX_LENGTH]~ to (−1, −1).`, true],
+  [`The (−1, −1) values make ~display_snake()~ skip those elements.`, true],
+  [`It clears the display.`, false, `It only writes the array; it never calls uBit.display.clear().`],
+  [`Its loop stops at ~MAX_LENGTH − 1~, leaving ~snake[MAX_LENGTH]~ unset.`, false, `The bound is i < MAX_LENGTH + 1, so snake[MAX_LENGTH] is included.`]
+], {explain:`~display_snake()~ only draws or erases a pixel when both coordinates are ~>= 0~, so (−1, −1) means "not part of the snake yet".`, cite:CITE.template}),
+
+mc('q3c', 3, 'multi', `Which statements about the template's ~move_snake()~ are true?`, [
+  [`The loop runs ~i~ from ~MAX_LENGTH~ down to 1.`, true],
+  [`Each step copies ~snake[i - 1]~ into ~snake[i]~.`, true],
+  [`~snake[0]~ is set to ~new_head~ after the loop.`, true],
+  [`Looping ~i~ upwards from 1 would work equally well.`, false, `Upward copying overwrites each element before it is read: every element becomes the old head.`],
+  [`It switches the old tail pixel off.`, false, `Drawing is display_snake()'s job; move_snake() only shifts the array.`]
+], {explain:`Shifting from the end keeps each old value until it has been copied; the old last visible element lands in ~snake[MAX_LENGTH]~.`, cite:CITE.template, mine:['data']}),
+
+/* ---------------- Slot 4: single, 1 mark (controls) ---------------- */
+mc('q4a', 4, 'single', `Which call registers an asynchronous handler for button A as the brief requires?`, [
+  [`~uBit.messageBus.listen(MICROBIT_ID_BUTTON_A, MICROBIT_BUTTON_EVT_CLICK, on_button_a);~`, true],
+  [`~if (uBit.buttonA.isPressed()) direction = (direction + 3) % 4;~ inside the main loop`, false, `Synchronous polling; the brief requires listeners and handlers.`],
+  [`~uBit.messageBus.listen(MICROBIT_BUTTON_EVT_CLICK, MICROBIT_ID_BUTTON_A, on_button_a);~`, false, `Arguments swapped: the brief's form is listen(ID, event, handler).`],
+  [`~uBit.messageBus.listen(MICROBIT_ID_BUTTON_A, on_button_a);~`, false, `Missing the event value MICROBIT_BUTTON_EVT_CLICK.`]
+], {explain:`The brief's form is ~listen(MICROBIT_ID_BUTTON_A, MICROBIT_BUTTON_EVT_CLICK, handler)~, and the same for B.`, cite:CITE.async, ambig:AMBIG_HANDLER}),
+
+mc('q4b', 4, 'single', `Why does the brief require listeners rather than checking ~isPressed()~ in the main loop?`, [
+  [`Polling is synchronous: a press is only seen when the loop checks, so a click during ~uBit.sleep()~ can be missed. Listeners handle the event asynchronously.`, true],
+  [`~isPressed()~ is not available in CODAL.`, false, `It exists; the course contrasts it (synchronous) with listeners (asynchronous).`],
+  [`Listeners make the snake move faster.`, false, `Speed is set by sleep_period, not by how input is read.`],
+  [`A handler is needed to restart the game.`, false, `Restart is the reset button on the back; no handler is needed.`]
+], {explain:`The course material: polling ~isPressed()~ in a loop is synchronous; listeners and handlers are asynchronous, which is what the brief requires.`, cite:CITE.async}),
+
+mc('q4c', 4, 'single', `Which button event does the assignment register for turning?`, [
+  [`~MICROBIT_BUTTON_EVT_CLICK~`, true],
+  [`~MICROBIT_BUTTON_EVT_DOWN~`, false, `Exists, but the assignment uses CLICK.`],
+  [`~MICROBIT_BUTTON_EVT_HOLD~`, false, `Exists, but the assignment uses CLICK.`],
+  [`~MICROBIT_BUTTON_EVT_DOUBLE_CLICK~`, false, `Exists, but the assignment uses CLICK.`]
+], {explain:`All six events exist (DOWN, UP, CLICK, LONG_CLICK, HOLD, DOUBLE_CLICK); the brief's listener uses ~MICROBIT_BUTTON_EVT_CLICK~.`, cite:CITE.async}),
+
+mc('q4d', 4, 'single', `In Stage 1, pressing A twice quickly turns the snake 180° through its own body (bug 2). Why?`, [
+  [`Both clicks run the handler before the next move, so ~direction~ changes twice (90° + 90°) and the head reverses into the body.`, true],
+  [`The second click is lost, so the turn happens late.`, false, `The problem is that both clicks are applied, not that one is lost.`],
+  [`~microbit_random()~ changes the direction.`, false, `Random numbers are only used for the apple.`],
+  [`~move_snake()~ shifts the array in the wrong order.`, false, `move_snake() is correct; the input is unguarded.`]
+], {explain:`Each click changes ~direction~ immediately and asynchronously. Stage 2 fixes it with ~button_pressed~, which ignores further presses until the turn is done.`, cite:CITE.bugs + ' ' + CITE.bug2, mine:['debounce']}),
+
+/* ---------------- Slot 5: single, 1 mark ---------------- */
+mc('q5a', 5, 'single', `~sleep_period~ is 110, ~sleep_reduction~ is 25 and ~sleep_minimum~ is 100. The snake eats an apple. What is ~sleep_period~ now?`, [
+  [`100`, true],
+  [`85`, false, `Below sleep_minimum; the brief says it never goes below it.`],
+  [`110`, false, `It must decrease after an apple, since 110 > sleep_minimum.`],
+  [`135`, false, `The period decreases (faster), it doesn't increase.`]
+], {explain:`~sleep_period = max(sleep_period − sleep_reduction, sleep_minimum)~ = max(85, 100) = 100.`, cite:CITE.eat}),
+
+mc('q5b', 5, 'single', `The snake (brightness 15) and apple (brightness 120) look equally bright. Which call is missing?`, [
+  [`~uBit.display.setDisplayMode(DISPLAY_MODE_GREYSCALE)~`, true],
+  [`~uBit.display.clear()~`, false, `Turns pixels off; it does not enable brightness levels.`],
+  [`~uBit.init()~`, false, `Initialises the device; it does not select greyscale mode.`],
+  [`~uBit.sleep(sleep_period)~`, false, `Timing only.`]
+], {explain:`Different brightnesses only show in greyscale mode; the template sets it straight after ~uBit.init()~.`, cite:`Week 7 template main(): uBit.init(); uBit.display.setDisplayMode(DISPLAY_MODE_GREYSCALE); Brief: the apple is brighter than the snake (for example snake 15, apple 120).`}),
+
+mc('q5c', 5, 'single', `What range of values can ~microbit_random(25)~ return?`, [
+  [`0 to 24`, true],
+  [`1 to 25`, false, `microbit_random(N) starts at 0.`],
+  [`0 to 25`, false, `The upper end is N − 1, not N.`],
+  [`0 to 4`, false, `That is microbit_random(5).`]
+], {explain:`~microbit_random(N)~ returns 0 to N−1, so 25 gives one of the 25 cell numbers 0–24.`, cite:CITE.methods}),
+
+mc('q5d', 5, 'single', `A snake ends the game at the left and right borders, but at the top it disappears without ending the game. What kind of error is this?`, [
+  [`A runtime (logic) error: an edge condition is missing or wrong.`, true],
+  [`A compile-time syntax error.`, false, `The program compiled and ran.`],
+  [`A linker error from the assembly file.`, false, `Stage 1 has no assembly, and the program runs.`],
+  [`A hardware fault in the LED matrix.`, false, `Left and right are handled, so the display is fine; the top check is the problem.`]
+], {explain:`This is the lecture's debugging example: the code runs but behaves wrongly because the y < 0 test is missing or wrong.`, cite:`Lecture debugging example: the snake ends the game at the left and right borders but disappears at the top without ending it; a runtime (logic) error caused by a missing or wrong edge condition.`}),
+
+/* ---------------- Slot 6: CodeRunner, 6 marks ---------------- */
+{id:'q6a', slot:6, type:'code', marks:6, title:`Turning with button handlers`,
+ task:`Write the button A and button B handlers that turn the snake, and the two lines in ~main()~ that register them. Use the brief's direction convention.`,
+ given:S1_GLOBALS + `\n\nint main() {\n    uBit.init();\n    uBit.display.setDisplayMode(DISPLAY_MODE_GREYSCALE);\n    // register listeners here\n    ...\n}`,
+ starter:`void on_button_a(MicroBitEvent e) {\n    \n}\n\nvoid on_button_b(MicroBitEvent e) {\n    \n}\n\n// in main(), after uBit.init():\n`,
+ traces:[
+  tr(`~direction~ = 0. Button A is clicked once. Value of ~direction~?`, 'int', '3'),
+  tr(`~direction~ = 3. Button B is clicked once. Value of ~direction~?`, 'int', '0'),
+  tr(`~direction~ = 1. Button A is clicked twice before the snake moves (Stage 1, no debounce). Value of ~direction~?`, 'int', '3')
+ ],
+ rubric:[
+  rb(`Registers both listeners in ~main()~ after ~uBit.init()~, with ~MICROBIT_ID_BUTTON_A~ / ~MICROBIT_ID_BUTTON_B~ and ~MICROBIT_BUTTON_EVT_CLICK~.`),
+  rb(`A handler turns left with wrap-around that never goes negative: ~(direction + 3) % 4~ or equivalent.`),
+  rb(`B handler turns right: ~(direction + 1) % 4~ or equivalent.`)
+ ],
+ model:`void on_button_a(MicroBitEvent e) {
+    direction = (direction + 3) % 4;   // turn left
+}
+
+void on_button_b(MicroBitEvent e) {
+    direction = (direction + 1) % 4;   // turn right
+}
+
+// in main(), after uBit.init():
+uBit.messageBus.listen(MICROBIT_ID_BUTTON_A, MICROBIT_BUTTON_EVT_CLICK, on_button_a);
+uBit.messageBus.listen(MICROBIT_ID_BUTTON_B, MICROBIT_BUTTON_EVT_CLICK, on_button_b);`,
+ explain:`1 → 0 → 3 for two A clicks shows bug 2: both clicks apply before the move. ~(direction − 1) % 4~ is wrong in C because −1 % 4 is −1.`,
+ cite:CITE.async + ' ' + CITE.direction, ambig:AMBIG_HANDLER, mine:['direction','debounce']},
+
+{id:'q6b', slot:6, type:'code', marks:6, title:`Computing the new head`,
+ task:`Inside the main loop, build ~new_head~ from the current head and ~direction~, then move the snake. (Edge checks are a separate task.)`,
+ given:S1_GLOBALS + `\n\n` + TEMPLATE_FUNCS.split('\n\n')[1],
+ starter:`// inside while (1), after uBit.sleep(sleep_period):\nstruct pixel new_head;\n`,
+ traces:[
+  tr(`~snake[0]~ = (2, 2), ~direction~ = 3. Coordinates of ~new_head~?`, 'xy', '2,1'),
+  tr(`~snake[0]~ = (4, 1), ~direction~ = 1. Coordinates of ~new_head~?`, 'xy', '4,2'),
+  tr(`~snake[0]~ = (0, 3), ~direction~ = 2. Coordinates of ~new_head~ (before any edge check)?`, 'xy', '-1,3')
+ ],
+ rubric:[
+  rb(`Starts from the current head ~snake[0]~.`),
+  rb(`Handles all four directions with the brief's convention (0 x+1, 1 y+1, 2 x−1, 3 y−1).`),
+  rb(`Passes ~new_head~ by value to ~move_snake()~: a local ~struct pixel~, no ~*~ or ~&~.`)
+ ],
+ model:`// inside while (1), after uBit.sleep(sleep_period):
+struct pixel new_head = snake[0];
+if (direction == 0)      new_head.x++;   // right
+else if (direction == 1) new_head.y++;   // down
+else if (direction == 2) new_head.x--;   // left
+else                     new_head.y--;   // up (direction == 3)
+// edge check goes here (game over if outside 0..4)
+move_snake(new_head);`,
+ explain:`(0, 0) is top-left, so down is y+1 and up is y−1. (−1, 3) is off the left edge, which the edge check must catch before ~move_snake()~.`,
+ cite:CITE.direction + ' Restrictions: no * or & operators; pass arguments by value.', mine:['direction']},
+
+{id:'q6c', slot:6, type:'code', marks:6, title:`Game over at the border`,
+ task:`~new_head~ has been computed. Write the edge check that ends the game when the head would leave the display (Stage 1, no sound yet).`,
+ given:S1_GLOBALS + `\n\n// inside while (1):\nstruct pixel new_head = /* computed from snake[0] and direction */;`,
+ starter:`// edge check, before move_snake(new_head):\n`,
+ traces:[
+  tr(`~snake[0]~ = (4, 2), ~direction~ = 0. Game over? (yes/no)`, 'word', 'yes'),
+  tr(`~snake[0]~ = (0, 0), ~direction~ = 1. Game over? (yes/no)`, 'word', 'no'),
+  tr(`~snake[0]~ = (3, 0), ~direction~ = 3. Game over? (yes/no)`, 'word', 'yes')
+ ],
+ rubric:[
+  rb(`Tests all four borders: ~x < 0~, ~x > 4~, ~y < 0~, ~y > 4~.`),
+  rb(`Scrolls the number of apples eaten with ~uBit.display.scroll()~.`),
+  rb(`Stops the game (no more moves); no handler for restart, since the reset button does it.`)
+ ],
+ model:`// edge check, before move_snake(new_head):
+if (new_head.x < 0 || new_head.x > 4 || new_head.y < 0 || new_head.y > 4) {
+    uBit.display.clear();
+    uBit.display.scroll(apples_eaten);
+    break;                    // leave the game loop; the reset button restarts
+}`,
+ explain:`(4,2) moving right reaches x = 5 and (3,0) moving up reaches y = −1: both off the display. (0,0) moving down reaches (0,1), which is fine. Missing one of the four tests is the lecture's "disappears at the top" bug.`,
+ cite:CITE.gameover, ambig:`The brief says the game "ends" but not how (break, return, or an idle loop). It also does not name the apple counter; ~apples_eaten~ is assumed.`},
+
+/* ---------------- Slot 7: CodeRunner, 6 marks ---------------- */
+{id:'q7a', slot:7, type:'code', marks:6, title:`Eating the apple`,
+ task:`Write the code that runs when ~new_head~ lands on the apple (Stage 1 version): grow, speed up and place a new apple.`,
+ given:S1_GLOBALS,
+ starter:`if (new_head.x == apple.x && new_head.y == apple.y) {\n    \n}\n`,
+ traces:[
+  tr(`~current_length~ = 2 and the snake eats the apple. New ~current_length~?`, 'int', '3'),
+  tr(`~current_length~ = 4 and the snake eats the apple. New ~current_length~?`, 'int', '4'),
+  tr(`~sleep_period~ = 400, ~sleep_minimum~ = 100. The snake eats one apple. New ~sleep_period~?`, 'int', '375')
+ ],
+ rubric:[
+  rb(`Increases ~current_length~ by 1 only while it is below ~MAX_LENGTH~.`),
+  rb(`Subtracts ~sleep_reduction~ and clamps at ~sleep_minimum~.`),
+  rb(`Places a new apple on any of the 25 pixels with ~microbit_random()~ (Stage 1 allows it to land on the body: that is bug 1).`)
+ ],
+ model:`if (new_head.x == apple.x && new_head.y == apple.y) {
+    if (current_length < MAX_LENGTH)
+        current_length++;
+    apples_eaten++;
+    sleep_period = sleep_period - sleep_reduction;
+    if (sleep_period < sleep_minimum)
+        sleep_period = sleep_minimum;
+    apple.x = microbit_random(5);
+    apple.y = microbit_random(5);
+    uBit.display.image.setPixelValue(apple.x, apple.y, 120);
+}`,
+ explain:`Length is capped at ~MAX_LENGTH~ = 4. Speed: ~max(sleep_period − sleep_reduction, sleep_minimum)~.`,
+ cite:CITE.eat, ambig:AMBIG_LEN + ' The value of ~sleep_minimum~ is not given in the brief.'},
+
+{id:'q7b', slot:7, type:'code', marks:6, title:`Detecting the apple and placing a new one`,
+ task:`Write the test for "the new head is on the apple", and the Stage 1 code that places and draws a new apple.`,
+ given:S1_GLOBALS,
+ starter:`// after computing new_head:\n`,
+ traces:[
+  tr(`~new_head~ = (2, 3), ~apple~ = (2, 3). Apple eaten? (yes/no)`, 'word', 'yes'),
+  tr(`~new_head~ = (3, 2), ~apple~ = (2, 3). Apple eaten? (yes/no)`, 'word', 'no'),
+  tr(`Largest value ~microbit_random(5)~ can return?`, 'int', '4')
+ ],
+ rubric:[
+  rb(`Compares both ~x~ and ~y~ of the head with the apple (a struct can't be compared with ~==~ as a whole in C).`),
+  rb(`New apple from ~microbit_random(5)~ for x and y, or one ~microbit_random(25)~ split with ~% 5~ and ~/ 5~.`),
+  rb(`Draws the apple brighter than the snake (e.g. 120 vs 15), relying on greyscale mode.`)
+ ],
+ model:`if (new_head.x == apple.x && new_head.y == apple.y) {
+    // ...grow and speed up...
+    apple.x = microbit_random(5);      // 0..4
+    apple.y = microbit_random(5);      // 0..4
+    uBit.display.image.setPixelValue(apple.x, apple.y, 120);
+}`,
+ explain:`(3,2) and (2,3) differ in both coordinates, so no. ~microbit_random(N)~ returns 0 to N−1.`,
+ cite:CITE.eat + ' ' + CITE.data},
+
+{id:'q7c', slot:7, type:'code', marks:6, title:`Speeding up`,
+ task:`Write the speed-up step run each time an apple is eaten, and show where ~sleep_period~ is used in the main loop.`,
+ given:S1_GLOBALS,
+ starter:`// when an apple is eaten:\n\n// in the main loop:\n`,
+ traces:[
+  tr(`~sleep_period~ = 400, ~sleep_minimum~ = 300. Value after 3 apples?`, 'int', '325'),
+  tr(`~sleep_period~ = 400, ~sleep_minimum~ = 300. Value after 5 apples?`, 'int', '300'),
+  tr(`~sleep_period~ = 130, ~sleep_minimum~ = 100. Value after 2 apples?`, 'int', '100')
+ ],
+ rubric:[
+  rb(`Uses the named globals ~sleep_reduction~ and ~sleep_minimum~ (not literal numbers).`),
+  rb(`Never goes below ~sleep_minimum~ (clamp after subtracting, or test before).`),
+  rb(`Main loop calls ~uBit.sleep(sleep_period)~ every iteration, so the new value takes effect.`)
+ ],
+ model:`// when an apple is eaten:
+sleep_period = sleep_period - sleep_reduction;
+if (sleep_period < sleep_minimum)
+    sleep_period = sleep_minimum;
+
+// in the main loop:
+uBit.sleep(sleep_period);`,
+ explain:`400 → 375 → 350 → 325; two more gives 300, then 275 is clamped to 300. 130 → 105 → 80, clamped to 100.`,
+ cite:CITE.eat, ambig:`The value of ~sleep_minimum~ is not given in the brief; each trace states it.`},
+
+/* ---------------- Slot 8: CodeRunner, 6 marks ---------------- */
+{id:'q8a', slot:8, type:'code', marks:6, title:`display_snake() from memory`,
+ task:`Write ~display_snake()~ exactly as in the Week 7 template (the version that still has bug 3). Keep the header.`,
+ given:TEMPLATE_HEAD,
+ starter:`void display_snake() {\n    \n}\n`,
+ traces:[
+  tr(`~snake~ = {(2,0), (1,0), (0,0), (-1,-1), (-1,-1)}. Before the call the display shows exactly (0,0) and (1,0). Which pixels are on after ~display_snake()~?`, 'pixels', '0,0;1,0;2,0'),
+  tr(`~snake~ = {(4,1), (4,0), (3,0), (2,0), (1,0)}. Before the call the display shows exactly (1,0), (2,0), (3,0), (4,0). Which pixels are on after the call?`, 'pixels', '2,0;3,0;4,0;4,1'),
+  tr(`~snake~ = {(1,1), (1,2), (2,2), (2,1), (1,1)}. Before the call the display shows exactly (1,1), (1,2), (2,2), (2,1). Which pixels are on after the call?`, 'pixels', '1,2;2,2;2,1')
+ ],
+ rubric:[
+  rb(`Draws the head only if both coordinates are ~>= 0~, with ~setPixelValue(..., 15)~.`),
+  rb(`Erases ~snake[MAX_LENGTH]~ (value 0) only if both its coordinates are ~>= 0~.`),
+  rb(`Head is drawn first, then the tail erased (the template's order).`)
+ ],
+ model:TEMPLATE_FUNCS.split('\n\n')[2],
+ explain:`Trace 1: (−1,−1) is skipped, so nothing is erased. Trace 3 is bug 3: the old tail (1,1) is where the head is now, so the head is switched on and then straight off.`,
+ cite:CITE.template + ' ' + CITE.bugs, mine:['drawing']},
+
+{id:'q8b', slot:8, type:'code', marks:6, title:`move_snake() from memory`,
+ task:`Write ~move_snake()~ exactly as in the template. Keep the header.`,
+ given:TEMPLATE_HEAD,
+ starter:`void move_snake(struct pixel new_head) {\n    \n}\n`,
+ traces:[
+  tr(`~snake~ = {(1,0), (0,0), (-1,-1), (-1,-1), (-1,-1)}. After ~move_snake((2,0))~, what is ~snake[0]~?`, 'xy', '2,0'),
+  tr(`Same call. What is ~snake[2]~?`, 'xy', '0,0'),
+  tr(`Same call. What is ~snake[4]~ (= ~snake[MAX_LENGTH]~)?`, 'xy', '-1,-1')
+ ],
+ rubric:[
+  rb(`Loops ~i~ from ~MAX_LENGTH~ down to 1.`),
+  rb(`Copies the whole struct: ~snake[i] = snake[i - 1]~.`),
+  rb(`Sets ~snake[0] = new_head~ after the loop.`)
+ ],
+ model:TEMPLATE_FUNCS.split('\n\n')[1],
+ explain:`Shift: s4←s3 (−1,−1), s3←s2 (−1,−1), s2←s1 (0,0), s1←s0 (1,0), then s0 = (2,0).`,
+ cite:CITE.template, mine:['data']},
+
+{id:'q8c', slot:8, type:'code', marks:6, title:`initialize_snake() from memory`,
+ task:`Write ~initialize_snake()~ exactly as in the template. Keep the header.`,
+ given:TEMPLATE_HEAD,
+ starter:`void initialize_snake(struct pixel new_head) {\n    \n}\n`,
+ traces:[
+  tr(`After ~initialize_snake((3,2))~, what is ~snake[0]~?`, 'xy', '3,2'),
+  tr(`After the same call, what is ~snake[MAX_LENGTH]~?`, 'xy', '-1,-1'),
+  tr(`Then ~display_snake()~ runs on a cleared display. Which pixels are on?`, 'pixels', '3,2')
+ ],
+ rubric:[
+  rb(`Sets ~snake[0] = new_head~.`),
+  rb(`Loop bound ~i < MAX_LENGTH + 1~ so every element 1..MAX_LENGTH becomes (−1, −1).`),
+  rb(`Takes the struct by value; no ~*~ or ~&~.`)
+ ],
+ model:TEMPLATE_FUNCS.split('\n\n')[0],
+ explain:`With bound ~MAX_LENGTH~ instead, ~snake[MAX_LENGTH]~ would keep its zero-initialised value (0,0), and the first ~display_snake()~ would erase pixel (0,0).`,
+ cite:CITE.template + ' Restrictions: pass arguments by value; no * or &.'},
+
+/* ---------------- Slot 9: CodeRunner, 4 marks (bug 1) ---------------- */
+...['a','b','c'].map((v, k) => {
+  const cases = [
+    {snake:'(1,1), (2,1), (3,1), (3,2)', cells:'6, 7, 8, 13', len:4, idx:9, xy:'2,2', max:'20'},
+    {snake:'(0,0), (1,0), (2,0)', cells:'0, 1, 2', len:3, idx:0, xy:'3,0', max:'21'},
+    {snake:'(4,4), (4,3)', cells:'24, 19', len:2, idx:19, xy:'0,4', max:'22'}
+  ][k];
+  return {id:'q9'+v, slot:9, type:'code', marks:4, title:`Bug 1: apple only on a free cell`,
+   task:`Write the Stage 2 apple placement: the apple must land only on a cell the snake is not on, chosen with a single random draw.` + (k === 0 ? ` (This is the lecturer's worked example.)` : ''),
+   given:S1_GLOBALS,
+   starter:`void place_apple() {\n    \n}\n`,
+   traces:[
+     tr(`The snake (~current_length~ = ${cases.len}) is on ${cases.snake}, i.e. cells ${cases.cells}. Free cells are copied in order into a zeroed array of 25. If the random index is ${cases.idx}, where does the apple go?`, 'xy', cases.xy),
+     tr(`Same snake. What is the largest random index that may be drawn?`, 'int', cases.max)
+   ],
+   rubric:[
+     rb(`Converts with ~n = 5*y + x~ and back with ~x = n % 5~, ~y = n / 5~.`),
+     rb(`Exactly one ~microbit_random(25 - current_length)~ (or the free-cell count); no generate-until-valid loop.`)
+   ],
+   model:`void place_apple() {                 // name assumed; not given in the brief
+    int body[MAX_LENGTH];
+    int free_cells[25] = {0};
+    int count = 0;
+    int i, j, used, n;
+    for (i = 0; i < current_length; i++)
+        body[i] = 5 * snake[i].y + snake[i].x;
+    for (i = 0; i < 25; i++) {
+        used = 0;
+        for (j = 0; j < current_length; j++)
+            if (body[j] == i) used = 1;
+        if (!used) { free_cells[count] = i; count++; }
+    }
+    n = free_cells[microbit_random(25 - current_length)];  // index 0 .. 25-length-1
+    apple.x = n % 5;
+    apple.y = n / 5;
+}`,
+   explain: k === 0
+     ? `Lecturer's example: free cells 0–5, 9, 10, 11, 12, … so index 9 holds 12 → (12 % 5, 12 / 5) = (2, 2). Indices run 0 to 25 − 4 − 1 = 20; the last 4 entries stay 0.`
+     : k === 1
+     ? `Free cells start 3, 4, 5, … so index 0 holds 3 → (3, 0). Largest index is 25 − 3 − 1 = 21.`
+     : `Cells 0–18 fill indices 0–18; 19 is occupied, so index 19 holds 20 → (0, 4). Largest index is 25 − 2 − 1 = 22.`,
+   cite:CITE.bug1 + ` Lecturer's worked example: snake on 6, 7, 8, 13; index 9 holds 12, which is (2, 2).`,
+   mine: k === 0 ? ['data'] : undefined};
+}),
+
+/* ---------------- Slot 10: CodeRunner, 3 marks ---------------- */
+{id:'q10a', slot:10, type:'code', marks:3, title:`Bug 2: button_pressed`,
+ task:`Fix bug 2 the way the brief describes: change the A/B handlers and the main loop.`,
+ given:S1_GLOBALS + `\nbool button_pressed = false;`,
+ starter:`void on_button_a(MicroBitEvent e) {\n    \n}\n\n// in main loop, after move_snake(new_head):\n`,
+ traces:[
+  tr(`~button_pressed~ = false, ~direction~ = 0. A is clicked, then A again, before the snake moves. Value of ~direction~?`, 'int', '3'),
+  tr(`The snake then moves (the turn is complete). Value of ~button_pressed~? (true/false)`, 'word', 'false')
+ ],
+ rubric:[
+  rb(`Handlers return without changing ~direction~ while ~button_pressed~ is true, otherwise set it true and turn; ~main~ resets it to false only after the move.`)
+ ],
+ model:`bool button_pressed = false;
+
+void on_button_a(MicroBitEvent e) {
+    if (button_pressed) return;        // ignore until the turn is done
+    button_pressed = true;
+    direction = (direction + 3) % 4;
+}
+// on_button_b is the same with (direction + 1) % 4
+
+// in main loop:
+move_snake(new_head);
+button_pressed = false;                 // turn completed`,
+ explain:`The second A click is ignored, so ~direction~ stays 3 (one 90° turn). Resetting after the move allows the next turn.`,
+ cite:CITE.bug2, ambig:AMBIG_HANDLER, mine:['debounce']},
+
+{id:'q10b', slot:10, type:'code', marks:3, title:`Pause with A+B`,
+ task:`Add the Stage 2 pause: listener, handler and the change in ~main~.`,
+ given:S1_GLOBALS + `\nbool game_paused = false;`,
+ starter:`void on_button_ab(MicroBitEvent e) {\n    \n}\n\n// in main():\n`,
+ traces:[
+  tr(`~game_paused~ = false. A+B is pressed 3 times. Value of ~game_paused~? (true/false)`, 'word', 'true'),
+  tr(`While ~game_paused~ is true, does the head position change on the next loop iteration? (yes/no)`, 'word', 'no')
+ ],
+ rubric:[
+  rb(`Listener on ~MICROBIT_ID_BUTTON_AB~ with ~MICROBIT_BUTTON_EVT_CLICK~; handler toggles ~game_paused = !game_paused~; ~main~ skips moving while paused.`)
+ ],
+ model:`bool game_paused = false;
+
+void on_button_ab(MicroBitEvent e) {
+    game_paused = !game_paused;
+}
+
+// in main(), after uBit.init():
+uBit.messageBus.listen(MICROBIT_ID_BUTTON_AB, MICROBIT_BUTTON_EVT_CLICK, on_button_ab);
+
+while (1) {
+    if (game_paused) { uBit.sleep(sleep_period); continue; }
+    // ...display, sleep, compute new head, edge check, move...
+}`,
+ explain:`false → true → false → true. While paused the loop only sleeps.`,
+ cite:CITE.pause, ambig:AMBIG_HANDLER + ' The brief does not name the event for A+B; CLICK is assumed, matching A and B.', mine:['pause']},
+
+{id:'q10c', slot:10, type:'code', marks:3, title:`Bug 3: tail-erasing condition`,
+ task:`Rewrite ~display_snake()~ so a length-4 snake chasing its tail no longer disappears. Keep the header.`,
+ given:TEMPLATE_HEAD + `\n\n` + TEMPLATE_FUNCS.split('\n\n')[2],
+ starter:`void display_snake() {\n    \n}\n`,
+ traces:[
+  tr(`~snake~ = {(1,1), (1,2), (2,2), (2,1), (1,1)}. With the template ~display_snake()~, is pixel (1,1) on or off after the call? (on/off)`, 'word', 'off'),
+  tr(`Same array, with your fixed ~display_snake()~. Is pixel (1,1) on or off? (on/off)`, 'word', 'on')
+ ],
+ rubric:[
+  rb(`Erases ~snake[MAX_LENGTH]~ only when that pixel is not occupied by the current body (equivalent correct conditions accepted, e.g. erase before drawing the head).`)
+ ],
+ model:`void display_snake() {
+    int i, occupied = 0;
+    for (i = 0; i < MAX_LENGTH; i++)
+        if (snake[i].x == snake[MAX_LENGTH].x && snake[i].y == snake[MAX_LENGTH].y)
+            occupied = 1;
+    if (snake[0].x >= 0 && snake[0].y >= 0)
+        uBit.display.image.setPixelValue(snake[0].x, snake[0].y, 15);
+    if (!occupied && snake[MAX_LENGTH].x >= 0 && snake[MAX_LENGTH].y >= 0)
+        uBit.display.image.setPixelValue(snake[MAX_LENGTH].x, snake[MAX_LENGTH].y, 0);
+}`,
+ explain:`When the snake chases its tail, the old tail ~snake[MAX_LENGTH]~ is where the head is now. The template switches the head on and then straight off.`,
+ cite:CITE.bug3 + ' ' + CITE.bugs,
+ ambig:`This is the reasoning the brief points to, not an official answer. Any condition that never erases a pixel the current body occupies is accepted.`, mine:['drawing']},
+
+{id:'q10d', slot:10, type:'code', marks:3, title:`Sound`,
+ task:`Add the Stage 2 sound effects.`,
+ given:S1_GLOBALS,
+ starter:`// in main():\n\n// when the snake eats an apple:\n\n// when the snake hits a border:\n`,
+ traces:[
+  tr(`Which sound expression name plays when the snake eats an apple? (one word)`, 'word', 'giggle'),
+  tr(`Which sound expression name plays when the snake hits a border? (one word)`, 'word', 'sad')
+ ],
+ rubric:[
+  rb(`~uBit.audio.setVolume(255)~ straight after ~uBit.init()~, and both ~uBit.audio.soundExpressions.play(...)~ calls in the right places.`)
+ ],
+ model:`// in main():
+uBit.init();
+uBit.audio.setVolume(255);
+
+// when the snake eats an apple:
+uBit.audio.soundExpressions.play("giggle");
+
+// when the snake hits a border:
+uBit.audio.soundExpressions.play("sad");`,
+ explain:`Volume is set once, immediately after initialisation.`,
+ cite:CITE.sound},
+
+/* ---------------- Slot 11: drag and drop, 6 marks ---------------- */
+{id:'q11a', slot:11, type:'dnd', marks:6, title:`Making empty_cells linkable`,
+ prompt:`This is ~empty_cells.S~ after converting it from CPUlator for linking with C. Drag a block into each numbered gap.`,
+ asm:[
+  `@ empty_cells.S  (linked with the C program)`,
+  [{gap:'g1'}], [{gap:'g2'}], [{gap:'g3'}],
+  `empty_cells:              @ r0 = coords, r1 = length, r2 = output`,
+  [`    `, {gap:'g4'}],
+  `    mov r3, #5`,
+  `    mov r4, #0            @ n = candidate cell 0..24`,
+  `outer:`,
+  `    cmp r4, #25`,
+  `    bge done`,
+  `    mov r5, #0            @ i = body index`,
+  `    mov r6, r0            @ r6 -> current (x, y) pair`,
+  `inner:`,
+  `    cmp r5, r1`,
+  `    bge free`,
+  `    ldr r7, [r6]          @ x`,
+  `    ldr r8, [r6, #4]      @ y`,
+  `    mul r8, r8, r3        @ 5*y`,
+  `    add r7, r7, r8        @ 5*y + x`,
+  `    cmp r7, r4`,
+  `    beq occupied`,
+  [`    `, {gap:'g5'}],
+  `    add r5, r5, #1`,
+  `    b inner`,
+  `free:`,
+  `    str r4, [r2]`,
+  `    add r2, r2, #4`,
+  `occupied:`,
+  `    add r4, r4, #1`,
+  `    b outer`,
+  `done:`,
+  [`    `, {gap:'g6'}]
+ ],
+ blocks:[
+  {id:'b1', t:'.syntax unified', why:`Required directive for linking (Week 8 lab).`},
+  {id:'b2', t:'.global empty_cells', why:`Exports the symbol so the C code can call it.`},
+  {id:'b3', t:'.type empty_cells, %function', why:`Marks the symbol as a function for the linker.`},
+  {id:'b4', t:'push {r4-r8, lr}', why:`r4–r8 are used, so save them and lr on entry.`},
+  {id:'b5', t:'add r6, r6, #8', why:`Each (x, y) element is two 4-byte words: stride 8.`},
+  {id:'b6', t:'pop {r4-r8, pc}', why:`Restores r4–r8 and returns by popping the saved lr into pc.`},
+  {id:'d1', t:'.text', why:`Distractor: the lab's diff removed .text.`},
+  {id:'d2', t:'bx lr', why:`Distractor: would return without restoring r4–r8 or rebalancing the stack after the push.`},
+  {id:'d3', t:'add r6, r6, #4', why:`Distractor: 4 bytes moves to the y of the same pair, not to the next pair.`},
+  {id:'d4', t:'inner%=:', why:`Distractor: %= label suffixes are for inline assembly, not a separate .S file.`}
+ ],
+ gaps:[
+  {id:'g1', accept:['b1','b2','b3']}, {id:'g2', accept:['b1','b2','b3']}, {id:'g3', accept:['b1','b2','b3']},
+  {id:'g4', accept:['b4']}, {id:'g5', accept:['b5']}, {id:'g6', accept:['b6']}
+ ],
+ explain:`The three directives may appear in any order, so gaps 1–3 accept any of them. Because r4 and above are used, the function must ~push {…, lr}~ and ~pop {…, pc}~ rather than ~bx lr~.`,
+ cite:CITE.asm,
+ ambig:`The brief's ~empty_cells~ body is not reproduced in the source; this listing is one correct implementation of its stated behaviour. "Remove ~.text~" follows the lab's diff as described.`},
+
+{id:'q11b', slot:11, type:'dnd', marks:6, title:`The CPUlator test program`,
+ prompt:`This is the CPUlator (ARMv7) program that tests ~empty_cells~ on the snake (2,2), (3,2), (4,2). Drag a block into each numbered gap.`,
+ asm:[
+  `    .text`,
+  `    .global _start`,
+  `_start:`,
+  [`    `, {gap:'g1'}, `      @ r0 = address of coordinate array`],
+  `    ldr r1, =length`,
+  [`    `, {gap:'g2'}, `      @ r1 = snake length`],
+  [`    `, {gap:'g3'}, `      @ r2 = address of output array`],
+  [`    `, {gap:'g4'}],
+  `end:`,
+  `    b end`,
+  ``,
+  `empty_cells:`,
+  `    @ ... body as in the lab ...`,
+  ``,
+  `coords:  .word 2,2, 3,2, 4,2`,
+  [`length:  `, {gap:'g5'}],
+  [`output:  `, {gap:'g6'}, `      @ 25 words, cleared`]
+ ],
+ blocks:[
+  {id:'b1', t:'ldr r0, =coords', why:`Loads the array's address into r0 (first argument).`},
+  {id:'b2', t:'ldr r1, [r1]', why:`r1 holds the address of length; this loads the value 3.`},
+  {id:'b3', t:'ldr r2, =output', why:`Loads the output array's address into r2 (third argument).`},
+  {id:'b4', t:'bl empty_cells', why:`bl stores the return address in lr so empty_cells can return.`},
+  {id:'b5', t:'.word 3', why:`The snake length: 3 coordinate pairs.`},
+  {id:'b6', t:'.space 100', why:`100 cleared bytes = 25 four-byte words, one per possible cell.`},
+  {id:'d1', t:'b empty_cells', why:`Distractor: plain b does not set lr, so the function cannot return.`},
+  {id:'d2', t:'.space 25', why:`Distractor: 25 bytes, not 25 words.`},
+  {id:'d3', t:'.word 6', why:`Distractor: the length counts pairs (3), not words (6).`},
+  {id:'d4', t:'ldr r0, [r0]', why:`Distractor: r0 must hold the array's address, not its first value.`}
+ ],
+ gaps:[
+  {id:'g1', accept:['b1']}, {id:'g2', accept:['b2']}, {id:'g3', accept:['b3']},
+  {id:'g4', accept:['b4']}, {id:'g5', accept:['b5']}, {id:'g6', accept:['b6']}
+ ],
+ explain:`After the call the output holds 22 values: 0–11 and 15–24 (12, 13, 14 are the snake's cells).`,
+ cite:CITE.start,
+ ambig:`The exact layout of the lab's CPUlator file (section directives, label names) is not given in the source; this one is illustrative.`},
+
+{id:'q11c', slot:11, type:'dnd', marks:6, title:`Inside empty_cells`,
+ prompt:`Complete the loop that converts each pair to ~5*y + x~ and stores only the unoccupied cells. Drag a block into each numbered gap.`,
+ asm:[
+  `empty_cells:              @ r0 = coords, r1 = length, r2 = output`,
+  `    push {r4-r8, lr}`,
+  `    mov r3, #5`,
+  `    mov r4, #0            @ n = candidate cell 0..24`,
+  `outer:`,
+  `    cmp r4, #25`,
+  `    bge done`,
+  `    mov r5, #0            @ i = body index`,
+  `    mov r6, r0            @ r6 -> current (x, y) pair`,
+  `inner:`,
+  [`    `, {gap:'g1'}],
+  `    bge free              @ all body cells checked: n is free`,
+  `    ldr r7, [r6]          @ x`,
+  [`    `, {gap:'g2'}, `      @ y`],
+  [`    `, {gap:'g3'}, `      @ 5*y`],
+  `    add r7, r7, r8        @ 5*y + x`,
+  `    cmp r7, r4`,
+  [`    `, {gap:'g4'}],
+  [`    `, {gap:'g5'}, `      @ next pair`],
+  `    add r5, r5, #1`,
+  `    b inner`,
+  `free:`,
+  [`    `, {gap:'g6'}],
+  `    add r2, r2, #4`,
+  `occupied:`,
+  `    add r4, r4, #1`,
+  `    b outer`,
+  `done:`,
+  `    pop {r4-r8, pc}`
+ ],
+ blocks:[
+  {id:'b1', t:'cmp r5, r1', why:`Compares the body index with the length (r1).`},
+  {id:'b2', t:'ldr r8, [r6, #4]', why:`y is the second word of the pair, 4 bytes in.`},
+  {id:'b3', t:'mul r8, r8, r3', why:`r3 holds 5, so r8 = 5*y.`},
+  {id:'b4', t:'beq occupied', why:`If 5*y + x equals n, n is a body cell: skip the store.`},
+  {id:'b5', t:'add r6, r6, #8', why:`Stride 8: two 4-byte words per pair.`},
+  {id:'b6', t:'str r4, [r2]', why:`Stores the free cell number n at the output pointer.`},
+  {id:'d1', t:'add r6, r6, #4', why:`Distractor: moves only to the y of the same pair.`},
+  {id:'d2', t:'ldr r8, [r6, #8]', why:`Distractor: that is the next pair's x.`},
+  {id:'d3', t:'bne occupied', why:`Distractor: would treat every non-matching cell as occupied.`},
+  {id:'d4', t:'str r2, [r4]', why:`Distractor: operands reversed; would write the pointer to address n.`}
+ ],
+ gaps:[
+  {id:'g1', accept:['b1']}, {id:'g2', accept:['b2']}, {id:'g3', accept:['b3']},
+  {id:'g4', accept:['b4']}, {id:'g5', accept:['b5']}, {id:'g6', accept:['b6']}
+ ],
+ explain:`For the example snake (2,2), (3,2), (4,2) the cell numbers are 12, 13, 14, and the output is 0–11 then 15–24 (22 values).`,
+ cite:CITE.asm + ' Brief: empty_cells converts each pair to 5*y + x and stores only the unoccupied values 0–24.',
+ ambig:`The brief's ~empty_cells~ body is not reproduced in the source; this listing is one correct implementation of its stated behaviour.`},
+
+/* ---------------- Slot 12: multi, 4 marks ---------------- */
+mc('q12a', 12, 'multi', `Which statements about the Stage 4 controls are correct?`, [
+  [`~uBit.messageBus.listen(MICROBIT_ID_LOGO, MICROBIT_BUTTON_EVT_CLICK, on_logo)~ registers the logo handler.`, true],
+  [`Each logo touch switches autoplay on or off.`, true],
+  [`While autoplay is on, A+B cannot pause the game.`, true],
+  [`The autoplay function updates ~direction~ based on where the apple is.`, true],
+  [`The logo listener uses ~MICROBIT_ID_BUTTON_AB~.`, false, `That ID is the A+B pause listener from Stage 2.`],
+  [`Autoplay moves the head directly, bypassing ~direction~ and ~move_snake()~.`, false, `The brief: the function updates direction; movement is unchanged.`]
+], {explain:`Autoplay is a new C function called while autoplay is on; it only chooses ~direction~. Autoplay overrides pause.`, cite:CITE.stage4, ambig:AMBIG_AUTOPLAY, mine:['pause']}),
+
+mc('q12b', 12, 'multi', `Head (1, 1), ~direction~ = 2 (left), apple (3, 3). Using the usual approach (close the x gap first, never reverse 180°), which values could the autoplay function set?`, [
+  [`0 (right)`, false, `Closes the x gap but is a 180° reversal of left.`],
+  [`1 (down)`, true, `x is blocked by the no-reversal rule, so close the y gap: down.`],
+  [`2 (left)`, false, `Moves away from the apple in x.`],
+  [`3 (up)`, false, `Moves away from the apple in y.`]
+], {explain:`Right would close the x gap but reverses the current direction, so the function closes the y gap instead: apple.y 3 > head.y 1, so down (1).`, cite:CITE.stage4 + ' Usual approach: close the x gap, then the y gap; never a 180° reversal.', mine:['direction']}),
+
+mc('q12c', 12, 'multi', `The Stage 4 text says autoplay uses "a boolean variable named ~game_paused~". Which approaches are sound?`, [
+  [`Use a separate global flag (for example ~autoplay~) for robo-mode.`, true],
+  [`Leave ~game_paused~ for the Stage 2 A+B pause.`, true],
+  [`Note in a comment that the brief's wording reuses the name ~game_paused~.`, true],
+  [`Reuse ~game_paused~ for autoplay too.`, false, `A+B would also toggle autoplay and the logo would pause the game; the features would interfere.`],
+  [`Make the flag a local variable in ~main()~.`, false, `The handler and main both use it; the brief says shared variables must be global.`],
+  [`Pass the flag to the handler by pointer.`, false, `The restrictions forbid * and &.`]
+], {explain:`Two independent features need two flags.`, cite:CITE.stage4 + ' Restrictions: a variable used by several functions must be global; no * or &.', ambig:AMBIG_AUTOPLAY, mine:['pause']}),
+
+/* ---------------- Slot 13: CodeRunner, 8 marks ---------------- */
+(() => {
+  const model = `bool autoplay = false;      // brief says "game_paused" here; separate flag used
+
+void on_logo(MicroBitEvent e) {
+    autoplay = !autoplay;
+}
+
+void autoplay_direction() {   // name assumed; not given in the brief
+    struct pixel h = snake[0];
+    int want;
+    if (apple.x > h.x)      want = 0;   // close the x gap first
+    else if (apple.x < h.x) want = 2;
+    else if (apple.y > h.y) want = 1;   // then the y gap
+    else if (apple.y < h.y) want = 3;
+    else return;                        // already on the apple
+    if (want == (direction + 2) % 4) {  // would be a 180-degree reversal
+        if (want == 0 || want == 2) {   // turn vertically instead
+            if (apple.y > h.y || (apple.y == h.y && h.y < 4)) want = 1;
+            else want = 3;
+        } else {                        // turn horizontally, staying on the display
+            if (h.x < 4) want = 0;
+            else want = 2;
+        }
+    }
+    direction = want;
+}
+
+// in main(), after uBit.init():
+uBit.messageBus.listen(MICROBIT_ID_LOGO, MICROBIT_BUTTON_EVT_CLICK, on_logo);
+
+// in the main loop, before computing new_head:
+if (autoplay) autoplay_direction();
+else if (game_paused) { uBit.sleep(sleep_period); continue; }`;
+  const rubricAuto = [
+    rb(`Closes the x gap before the y gap.`),
+    rb(`Never sets ~direction~ to the reverse, ~(direction + 2) % 4~.`),
+    rb(`Called from ~main~ only while autoplay is on, before the new head is computed; autoplay overrides pause.`),
+    rb(`Logo listener ~MICROBIT_ID_LOGO~ + ~MICROBIT_BUTTON_EVT_CLICK~ toggles a separate global flag.`)
+  ];
+  const fmtNote = ` If more than one value is legal, any of them is accepted.`;
+  const given = S1_GLOBALS + `\nbool game_paused = false;\nbool autoplay = false;`;
+  return [
+  {id:'q13a', slot:13, type:'code', marks:8, title:`Robo-snake: choosing the direction`,
+   task:`Write the Stage 4 autoplay function that sets ~direction~ so the head moves towards the apple (close the x gap, then the y gap; never reverse), plus the logo listener and the call in ~main~.`,
+   given, starter:`void autoplay_direction() {\n    \n}\n`,
+   traces:[
+    tr(`Head (1,1), ~direction~ = 0, apple (3,4). New ~direction~?`, 'int', '0'),
+    tr(`Head (3,2), ~direction~ = 1, apple (3,0). New ~direction~?` + fmtNote, 'int', ['0','2']),
+    tr(`Head (2,2), ~direction~ = 0, apple (0,2). New ~direction~?` + fmtNote, 'int', ['1','3']),
+    tr(`Head (4,1), ~direction~ = 3, apple (4,3). Up-to-down would be a reversal; which perpendicular direction keeps the head on the display?`, 'int', '2')
+   ],
+   rubric:rubricAuto, model,
+   explain:`Trace 2: up (3) would reverse down (1), so turn sideways. Trace 3: left reverses right and the y gap is 0, so either vertical turn. Trace 4: right would take x to 5.`,
+   cite:CITE.stage4, ambig:AMBIG_AUTOPLAY + ' The brief does not say what autoplay should do when the direct move is a reversal, or about border avoidance; the traces state the rule they use.', mine:['direction']},
+  {id:'q13b', slot:13, type:'code', marks:8, title:`Robo-snake: logo toggle and pause override`,
+   task:`Add the logo listener and handler, make autoplay override the A+B pause, and call the autoplay function from ~main~.`,
+   given, starter:`void on_logo(MicroBitEvent e) {\n    \n}\n\nvoid on_button_ab(MicroBitEvent e) {\n    \n}\n`,
+   traces:[
+    tr(`~autoplay~ = false. The logo is touched twice. Value of ~autoplay~? (true/false)`, 'word', 'false'),
+    tr(`~autoplay~ = true, ~game_paused~ = false. A+B is pressed. Value of ~game_paused~? (true/false)`, 'word', 'false'),
+    tr(`~autoplay~ = false, ~game_paused~ = false. A+B is pressed. Value of ~game_paused~? (true/false)`, 'word', 'true'),
+    tr(`~autoplay~ = true. Head (0,0), ~direction~ = 0, apple (0,3). New ~direction~?`, 'int', '1')
+   ],
+   rubric:rubricAuto, model: model.replace('// in main(), after', `void on_button_ab(MicroBitEvent e) {
+    if (!autoplay) game_paused = !game_paused;   // autoplay overrides pause
+}
+
+// in main(), after`),
+   explain:`Two toggles return autoplay to false. While autoplay is on, A+B is ignored. In trace 4 the x gap is 0, so the function closes the y gap: down.`,
+   cite:CITE.stage4 + ' ' + CITE.pause, ambig:AMBIG_AUTOPLAY, mine:['pause']},
+  {id:'q13c', slot:13, type:'code', marks:8, title:`Robo-snake: more traces`,
+   task:`Write the autoplay direction function (x gap first, then y; never a 180° reversal) and show how ~main~ calls it while autoplay is on.`,
+   given, starter:`void autoplay_direction() {\n    \n}\n`,
+   traces:[
+    tr(`Head (0,4), ~direction~ = 0, apple (0,0). New ~direction~?`, 'int', '3'),
+    tr(`Head (2,0), ~direction~ = 2, apple (4,0). Right would reverse left; which perpendicular direction keeps the head on the display?`, 'int', '1'),
+    tr(`Head (3,3), ~direction~ = 3, apple (1,1). New ~direction~?`, 'int', '2'),
+    tr(`Head (0,2), ~direction~ = 3, apple (3,2). New ~direction~?`, 'int', '0')
+   ],
+   rubric:rubricAuto, model,
+   explain:`Trace 1: x gap 0, apple above, up is not a reversal of right. Trace 2: up would leave the display at y = −1, so down. Trace 3: x gap first, left. Trace 4: right is not a reversal of up.`,
+   cite:CITE.stage4, ambig:AMBIG_AUTOPLAY, mine:['direction']}
+  ];
+})(),
+
+/* ---------------- Gap-fill CodeRunner variants (added 2026-12-07) ----------------
+   Week 9 L3 lecture: real CodeRunner questions can be half a page long, with the key
+   instruction in bold. The answer box holds a template with comments, and the task
+   may be a single line, e.g. "create the condition for this if statement".
+   These variants copy that layout. Each TODO is auto-marked as a 'line' trace. */
+(() => {
+  const GAP = ` The answer box already contains the code; replace each ~/* TODO */~ only.`;
+  const GAP_NOTE = `Gap-fill answers are matched as text, ignoring spaces, a trailing semicolon and brackets around the whole expression. If your answer is equivalent but marked wrong, compare it with the model answer and accept it yourself.`;
+  const SKIM = `Lecturer (Week 9 L3): "skim through it quickly, because the question itself could be asking you to develop just a single line of code". Read the bold text first.`;
+  /* a==b && c==d in every order and with either side first */
+  const eqAnd = (p1, p2) => { const sides = ([a, b]) => [a + '==' + b, b + '==' + a], out = [];
+    for (const [x, y] of [[p1, p2], [p2, p1]]) for (const s1 of sides(x)) for (const s2 of sides(y)) out.push(s1 + '&&' + s2);
+    return out; };
+  const eqEither = (lhs, exprs) => exprs.flatMap(e => [lhs + '==' + e, e + '==' + lhs]);
+  const g13 = S1_GLOBALS + `\nbool game_paused = false;\nbool autoplay = false;`;
+  return [
+  {id:'q6d', slot:6, type:'code', marks:6, title:`Gap-fill: turning left and right`,
+   task:`The snake moves one pixel every ~sleep_period~ milliseconds in the direction stored in the global variable ~direction~, where 0 = right, 1 = down, 2 = left and 3 = up. Event handlers for button A and button B have already been registered in ~main()~ with ~uBit.messageBus.listen()~, using ~MICROBIT_BUTTON_EVT_CLICK~. Pressing button A should turn the snake to the left relative to its current direction of movement; pressing button B should turn it to the right. The value of ~direction~ must always stay in the range 0 to 3, including when the snake wraps from 3 back to 0 and from 0 back to 3. **Complete TODO 1 in ~on_button_a~ and TODO 2 in ~on_button_b~. Each answer is a single expression.**` + GAP,
+   given:S1_GLOBALS,
+   starter:`void on_button_a(MicroBitEvent e) {
+    // Button A: turn LEFT relative to the current direction.
+    // direction must stay in the range 0..3.
+    direction = /* TODO 1 */;
+}
+
+void on_button_b(MicroBitEvent e) {
+    // Button B: turn RIGHT relative to the current direction.
+    direction = /* TODO 2 */;
+}
+`,
+   traces:[
+    tr(`What did you write for TODO 1?`, 'line', ['(direction+3)%4', '(3+direction)%4', '(direction-1+4)%4', '(direction+4-1)%4'], 2),
+    tr(`What did you write for TODO 2?`, 'line', ['(direction+1)%4', '(1+direction)%4'], 2),
+    tr(`~direction~ = 0. Button A is clicked once. New ~direction~?`, 'int', '3'),
+    tr(`~direction~ = 3. Button B is clicked once. New ~direction~?`, 'int', '0')
+   ],
+   rubric:[],
+   model:`void on_button_a(MicroBitEvent e) {
+    direction = (direction + 3) % 4;   // left = -1, written as +3 so it never goes negative
+}
+
+void on_button_b(MicroBitEvent e) {
+    direction = (direction + 1) % 4;   // right = +1
+}`,
+   explain:`Turning left is −1, but ~(direction - 1) % 4~ gives −1 when ~direction~ is 0, because C's ~%~ keeps the sign of the left operand. Adding 3 (that is, −1 + 4) keeps the result in 0..3. ` + GAP_NOTE + ' ' + SKIM,
+   cite:CITE.direction + ' ' + CITE.async, ambig:AMBIG_HANDLER, mine:['direction']},
+
+  {id:'q7d', slot:7, type:'code', marks:6, title:`Gap-fill: eating the apple`,
+   task:`The fragment below runs in the main loop straight after ~move_snake(new_head)~, so ~snake[0]~ is the new head. The apple is the global ~struct pixel apple~. When the head reaches the apple, the number of apples eaten goes up, the snake grows by one pixel up to ~MAX_LENGTH~, and the snake speeds up: ~sleep_period~ is reduced by ~sleep_reduction~, but ~sleep_period~ must never be reduced below ~sleep_minimum~. A new apple is then placed; that part is not shown. **Write the condition for TODO 1 (the head is on the apple) and TODO 2 (it is safe to reduce ~sleep_period~ without going below ~sleep_minimum~).**` + GAP,
+   given:S1_GLOBALS,
+   starter:`// main loop, after move_snake(new_head):
+if ( /* TODO 1: the head is on the apple */ ) {
+    apples_eaten++;
+    if (current_length < MAX_LENGTH)
+        current_length++;
+    // Speed up, but never below sleep_minimum
+    if ( /* TODO 2 */ )
+        sleep_period = sleep_period - sleep_reduction;
+    // ...place a new apple...
+}
+`,
+   traces:[
+    Object.assign(tr(`What did you write for TODO 1?`, 'line', eqAnd(['snake[0].x', 'apple.x'], ['snake[0].y', 'apple.y']), 2), {loose:true}),
+    Object.assign(tr(`What did you write for TODO 2?`, 'line', ['sleep_period-sleep_reduction>=sleep_minimum', 'sleep_minimum<=sleep_period-sleep_reduction', 'sleep_period>=sleep_minimum+sleep_reduction', 'sleep_period>=sleep_reduction+sleep_minimum', 'sleep_minimum+sleep_reduction<=sleep_period', 'sleep_reduction+sleep_minimum<=sleep_period'], 2), {loose:true}),
+    tr(`~sleep_period~ = 125, ~sleep_minimum~ = 100. The snake eats an apple. New ~sleep_period~?`, 'int', '100'),
+    tr(`Suppose ~sleep_reduction~ were 30, with ~sleep_period~ = 120 and ~sleep_minimum~ = 100. The snake eats an apple. New ~sleep_period~?`, 'int', '120')
+   ],
+   rubric:[],
+   model:`if (snake[0].x == apple.x && snake[0].y == apple.y) {
+    apples_eaten++;
+    if (current_length < MAX_LENGTH)
+        current_length++;
+    if (sleep_period - sleep_reduction >= sleep_minimum)
+        sleep_period = sleep_period - sleep_reduction;
+    // ...place a new apple...
+}`,
+   explain:`Both coordinates must match, so the condition needs ~&&~. For TODO 2, ~sleep_period > sleep_minimum~ only works when the gap is an exact multiple of ~sleep_reduction~; trace 4 shows it would drop to 90, below the minimum. Another valid design reduces first and then clamps: ~if (sleep_period < sleep_minimum) sleep_period = sleep_minimum;~. ` + GAP_NOTE + ' ' + SKIM,
+   cite:CITE.eat, ambig:`The brief names ~sleep_minimum~ but gives no value; 100 is assumed here.`},
+
+  {id:'q8d', slot:8, type:'code', marks:6, title:`Gap-fill: the move_snake() loop`,
+   task:`The snake is stored in ~struct pixel snake[MAX_LENGTH + 1]~. Elements ~[0]~ to ~[MAX_LENGTH - 1]~ are the visible snake, with the head in ~[0]~, and element ~[MAX_LENGTH]~ keeps the position the tail had before the last move so that ~display_snake()~ can switch it off. ~move_snake()~ receives the new head position by value. Every pixel must move into the position of the pixel in front of it, and the loop must run from the end of the array towards the head. The header of this function comes from the Week 7 template and must not change. **Complete the loop condition (TODO 1) and the right-hand side of the assignment (TODO 2).**` + GAP,
+   given:TEMPLATE_HEAD,
+   starter:`void move_snake(struct pixel new_head) {
+    int i;
+    // Shift every pixel one place towards the tail, starting from the
+    // last element, so that snake[MAX_LENGTH] ends up holding the old tail.
+    for (i = MAX_LENGTH; /* TODO 1 */; i--)
+        snake[i] = /* TODO 2 */;
+    snake[0] = new_head;
+}
+`,
+   traces:[
+    tr(`What did you write for TODO 1?`, 'line', ['i>0', '0<i', 'i>=1', '1<=i'], 2),
+    tr(`What did you write for TODO 2?`, 'line', ['snake[i-1]'], 2),
+    tr(`~snake~ = {(2,2), (1,2), (0,2), (-1,-1), (-1,-1)}. After ~move_snake((3,2))~, what is ~snake[3]~?`, 'xy', '0,2'),
+    tr(`Same call. What is ~snake[4]~?`, 'xy', '-1,-1')
+   ],
+   rubric:[],
+   model:`void move_snake(struct pixel new_head) {
+    int i;
+    for (i = MAX_LENGTH; i > 0; i--)
+        snake[i] = snake[i - 1];
+    snake[0] = new_head;
+}`,
+   explain:`The loop runs from the end so that each element is copied before it is overwritten. Running from the head instead would copy ~snake[0]~ into every element. It stops at 1 because ~snake[0]~ gets ~new_head~ after the loop. ` + GAP_NOTE + ' ' + SKIM,
+   cite:CITE.template},
+
+  {id:'q9g', slot:9, type:'code', marks:4, title:`Gap-fill: cell numbers and back`,
+   task:`Stage 2 fixes bug 1: the new apple must never appear on a pixel the snake occupies. Every pixel (x, y) is given a cell number from 0 to 24. The code below checks each cell number ~n~ against every pixel of the snake, copies the free cells into ~free_cells~, chooses one with a single call to ~microbit_random()~, and converts it back into coordinates. Generating random numbers until a free one turns up is not allowed. **Complete TODO 1 (the condition that ~n~ is the cell of ~snake[i]~), and TODO 2 and TODO 3 (convert ~chosen~ back to x and y).**` + GAP,
+   given:S1_GLOBALS,
+   starter:`int free_cells[25];
+int count = 0;
+for (int n = 0; n < 25; n++) {
+    int occupied = 0;
+    for (int i = 0; i < current_length; i++)
+        if ( /* TODO 1: n is the cell of snake[i] */ ) occupied = 1;
+    if (!occupied) { free_cells[count] = n; count++; }
+}
+int chosen = free_cells[microbit_random(count)];
+apple.x = /* TODO 2 */;
+apple.y = /* TODO 3 */;
+`,
+   traces:[
+    Object.assign(tr(`What did you write for TODO 1?`, 'line', eqEither('n', ['5*snake[i].y+snake[i].x', 'snake[i].y*5+snake[i].x', 'snake[i].x+5*snake[i].y', 'snake[i].x+snake[i].y*5'])), {loose:true}),
+    tr(`What did you write for TODO 2?`, 'line', ['chosen%5']),
+    tr(`What did you write for TODO 3?`, 'line', ['chosen/5']),
+    tr(`~chosen~ = 17. Where does the apple go?`, 'xy', '2,3')
+   ],
+   rubric:[],
+   model:`if (n == 5 * snake[i].y + snake[i].x) occupied = 1;
+...
+apple.x = chosen % 5;
+apple.y = chosen / 5;`,
+   explain:`The row ~y~ counts in fives and the column ~x~ in ones, so ~n = 5*y + x~. Going back, ~/ 5~ gives the row and ~% 5~ the column: 17 = 5×3 + 2, so (2,3). This is the lecturer's Week 8 Debugging-lecture method. ` + GAP_NOTE + ' ' + SKIM,
+   cite:CITE.bug1, ambig:`Stage 3 moves the free-cell search into the assembly function ~empty_cells~; the C conversion back to (x, y) stays the same.`},
+
+  {id:'q10e', slot:10, type:'code', marks:3, title:`Gap-fill: pause with A+B`,
+   task:`Stage 2 adds a pause. Pressing buttons A and B together pauses the game, and pressing them together again resumes it. The global boolean ~game_paused~ starts as false, the handler below switches it on every press, and the main loop skips moving the snake while it is true. The handler is registered in ~main()~ with ~MICROBIT_BUTTON_EVT_CLICK~. **Complete TODO 1 (the new value of ~game_paused~) and TODO 2 (the component ID for the A+B button).**` + GAP,
+   given:S1_GLOBALS + `\nbool game_paused = false;`,
+   starter:`void on_button_ab(MicroBitEvent e) {
+    // Each A+B press switches between paused and running
+    game_paused = /* TODO 1 */;
+}
+
+int main() {
+    uBit.init();
+    // ...
+    uBit.messageBus.listen(/* TODO 2 */, MICROBIT_BUTTON_EVT_CLICK, on_button_ab);
+    // ...
+}
+`,
+   traces:[
+    tr(`What did you write for TODO 1?`, 'line', ['!game_paused', 'game_paused==false', 'false==game_paused', 'game_paused?false:true']),
+    tr(`What did you write for TODO 2?`, 'line', ['MICROBIT_ID_BUTTON_AB']),
+    tr(`~game_paused~ = false. A+B is clicked twice. Value of ~game_paused~? (true/false)`, 'word', 'false')
+   ],
+   rubric:[],
+   model:`void on_button_ab(MicroBitEvent e) {
+    game_paused = !game_paused;
+}
+...
+uBit.messageBus.listen(MICROBIT_ID_BUTTON_AB, MICROBIT_BUTTON_EVT_CLICK, on_button_ab);`,
+   explain:`~!~ flips a boolean, so one handler both pauses and resumes. A+B is its own component, ~MICROBIT_ID_BUTTON_AB~, separate from A and B. ` + GAP_NOTE + ' ' + SKIM,
+   cite:CITE.pause, ambig:AMBIG_HANDLER, mine:['pause']},
+
+  {id:'q10f', slot:10, type:'code', marks:3, title:`Gap-fill: button_pressed`,
+   task:`Stage 2 fixes bug 2: pressing the same button twice in quick succession must not turn the snake through 180 degrees. A global boolean ~button_pressed~ is set to true when a button press is accepted, and it is reset only after the snake has completed the turn, that is, after it has moved. While it is true, further presses are ignored. The handler for button B works the same way and is not shown. **Complete TODO 1 (when the press should be accepted) and TODO 2 (the reset after the move).**` + GAP,
+   given:S1_GLOBALS + `\nbool button_pressed = false;`,
+   starter:`void on_button_a(MicroBitEvent e) {
+    // Ignore further presses until the snake has completed this turn
+    if ( /* TODO 1 */ ) {
+        button_pressed = true;
+        direction = (direction + 3) % 4;
+    }
+}
+
+// main loop, after move_snake(new_head):
+button_pressed = /* TODO 2 */;
+`,
+   traces:[
+    tr(`What did you write for TODO 1?`, 'line', ['!button_pressed', 'button_pressed==false', 'false==button_pressed']),
+    tr(`What did you write for TODO 2?`, 'line', ['false', '0']),
+    tr(`~direction~ = 0, ~button_pressed~ = false. Button A is clicked twice before the snake moves. Value of ~direction~?`, 'int', '3')
+   ],
+   rubric:[],
+   model:`void on_button_a(MicroBitEvent e) {
+    if (!button_pressed) {
+        button_pressed = true;
+        direction = (direction + 3) % 4;
+    }
+}
+
+// main loop, after move_snake(new_head):
+button_pressed = false;`,
+   explain:`The first click turns the snake and sets the flag. The second click arrives before the move, finds the flag set and is ignored, so ~direction~ stays 3: one 90° turn, not 180°. ` + GAP_NOTE + ' ' + SKIM,
+   cite:CITE.bug2, ambig:AMBIG_HANDLER, mine:['debounce']},
+
+  {id:'q13d', slot:13, type:'code', marks:8, title:`Gap-fill: Robo-snake`,
+   task:`Stage 4 adds autoplay. Touching the micro:bit logo switches autoplay on, and touching it again switches it off. While autoplay is on, a new C function updates ~direction~ based on the location of the apple, and autoplay overrides the pause, so A+B cannot pause the game. The direction function below closes the gap in x first and then in y, and it must never reverse the snake by 180 degrees, because the head would run into the body. **Complete TODO 1 (the condition that stops a reversal when going right), TODO 2 (the guard in the A+B handler) and TODO 3 (the component ID for the logo).**` + GAP,
+   given:g13,
+   starter:`void autoplay_direction() {
+    struct pixel head = snake[0];
+    // Close the x gap first. Never reverse 180 degrees.
+    if (apple.x > head.x && /* TODO 1 */) direction = 0;          // right
+    else if (apple.x < head.x && direction != 0) direction = 2;   // left
+    else if (apple.y > head.y && direction != 3) direction = 1;   // down
+    else if (apple.y < head.y && direction != 1) direction = 3;   // up
+}
+
+void on_logo(MicroBitEvent e) {
+    autoplay = !autoplay;
+}
+
+void on_button_ab(MicroBitEvent e) {
+    // Autoplay overrides pause
+    if ( /* TODO 2 */ ) game_paused = !game_paused;
+}
+
+int main() {
+    uBit.init();
+    // ...
+    uBit.messageBus.listen(/* TODO 3 */, MICROBIT_BUTTON_EVT_CLICK, on_logo);
+    // ...
+}
+`,
+   traces:[
+    tr(`What did you write for TODO 1?`, 'line', ['direction!=2', '2!=direction'], 2),
+    tr(`What did you write for TODO 2?`, 'line', ['!autoplay', 'autoplay==false', 'false==autoplay'], 2),
+    tr(`What did you write for TODO 3?`, 'line', ['MICROBIT_ID_LOGO'], 2),
+    tr(`Using this function: head (1,1), ~direction~ = 2, apple (4,3). New ~direction~?`, 'int', '1', 2)
+   ],
+   rubric:[],
+   model:`if (apple.x > head.x && direction != 2) direction = 0;
+...
+void on_button_ab(MicroBitEvent e) {
+    if (!autoplay) game_paused = !game_paused;
+}
+...
+uBit.messageBus.listen(MICROBIT_ID_LOGO, MICROBIT_BUTTON_EVT_CLICK, on_logo);`,
+   explain:`Going right is a reversal only when the snake is moving left (2). In the trace the apple is to the right, but the snake is moving left, so the first branch is skipped; x is not smaller, so the y gap is closed instead: down (1). This simple version can leave ~direction~ unchanged in some positions; the slot 13 model answer shows a fuller one. ` + GAP_NOTE + ' ' + SKIM,
+   cite:CITE.stage4 + ' ' + CITE.pause, ambig:AMBIG_AUTOPLAY + ' The brief does not specify the autoplay algorithm; this is one approach.', mine:['pause']}
+  ];
+})()
+].flat();
+
+/* ---------------- Flashcards ---------------- */
+const CARDS = [
+ // methods
+ ['Methods','~uBit.init()~','Initialises the micro:bit runtime; first call in ~main()~. Stage 2: ~uBit.audio.setVolume(255)~ goes straight after it.'],
+ ['Methods','~uBit.display.setDisplayMode(DISPLAY_MODE_GREYSCALE)~','Enables brightness levels, so the apple (e.g. 120) shows brighter than the snake (e.g. 15).'],
+ ['Methods','~uBit.display.image.setPixelValue(x, y, v)~','Sets one pixel’s brightness; 0 turns it off. Used by ~display_snake()~ for the head (15) and the old tail (0).'],
+ ['Methods','~uBit.display.clear()~','Turns every pixel off.'],
+ ['Methods','~uBit.display.scroll()~','Scrolls a value across the display. Used at game over to show the number of apples eaten.'],
+ ['Methods','~uBit.sleep(ms)~','Pauses for ms milliseconds; the main loop calls ~uBit.sleep(sleep_period)~.'],
+ ['Methods','~uBit.messageBus.listen(id, event, handler)~','Registers an asynchronous handler. e.g. ~listen(MICROBIT_ID_BUTTON_A, MICROBIT_BUTTON_EVT_CLICK, handler)~.'],
+ ['Methods','~microbit_random(N)~','Returns 0 to N−1. ~microbit_random(5)~ gives a coordinate; ~microbit_random(25)~ a cell number.'],
+ ['Methods','~uBit.audio.setVolume(255)~','Stage 2: straight after ~uBit.init()~.'],
+ ['Methods','~uBit.audio.soundExpressions.play(...)~','Stage 2: ~"giggle"~ when the snake eats an apple, ~"sad"~ when it hits a border.'],
+ ['Methods','Listener source IDs used','~MICROBIT_ID_BUTTON_A~, ~MICROBIT_ID_BUTTON_B~ (turn), ~MICROBIT_ID_BUTTON_AB~ (pause, Stage 2), ~MICROBIT_ID_LOGO~ (autoplay, Stage 4). All with ~MICROBIT_BUTTON_EVT_CLICK~.'],
+ // variables
+ ['Names','~MAX_LENGTH~','~const int MAX_LENGTH = 4;~ Maximum (visible) snake length.'],
+ ['Names','~sleep_period~','Global, starts at 400 ms. Decreases by ~sleep_reduction~ per apple, never below ~sleep_minimum~.'],
+ ['Names','~sleep_reduction~','25: how much ~sleep_period~ drops per apple.'],
+ ['Names','~sleep_minimum~','Floor for ~sleep_period~. The brief names it but gives no value.'],
+ ['Names','~direction~','~int direction = 0;~ added straight after ~sleep_period~ (Week 7 lab, Task 3). Global.'],
+ ['Names','~current_length~','~int~, starts at 1, +1 per apple up to ~MAX_LENGTH~.'],
+ ['Names','~struct pixel~','~struct pixel { int x, y; };~ used for the snake elements and the apple.'],
+ ['Names','~snake[MAX_LENGTH + 1]~','Array of ~struct pixel~. [0]..[MAX_LENGTH−1] visible; ~snake[MAX_LENGTH]~ holds the previous tail so it can be erased.'],
+ ['Names','~apple~','One ~struct pixel~, drawn brighter than the snake.'],
+ ['Names','~button_pressed~','Stage 2 global boolean: set true on a press, reset after the snake completes the turn; presses while true are ignored (bug 2).'],
+ ['Names','~game_paused~','Stage 2 global boolean, starts false; toggled by each A+B press; ~main~ pauses and resumes.'],
+ ['Names','Autoplay flag','Stage 4: brief says "a boolean variable named ~game_paused~" (ambiguous, likely copy-paste). Use a separate flag, e.g. ~autoplay~, toggled by the logo.'],
+ // direction
+ ['Direction','Direction convention','0 = right (x+1), 1 = down (y+1), 2 = left (x−1), 3 = up (y−1). (0,0) is top-left.'],
+ ['Direction','Button A','Turn left: ~direction = (direction + 3) % 4~ (i.e. −1 modulo 4).'],
+ ['Direction','Button B','Turn right: ~direction = (direction + 1) % 4~.'],
+ ['Direction','Why not ~(direction - 1) % 4~?','In C, ~-1 % 4~ is −1, not 3. Adding 3 keeps it non-negative.'],
+ // bugs
+ ['Bugs','Bug 1 (Stage 1)','The apple can appear on the snake’s body and becomes invisible.'],
+ ['Bugs','Fix for bug 1 (Stage 2)','Body pixels → ~n = 5*y + x~; copy every 0–24 not in the body into a zeroed array; pick one random index 0..(25 − length − 1); convert back ~x = n % 5~, ~y = n / 5~. Retry loops are not allowed.'],
+ ['Bugs','Lecturer’s bug 1 example','Snake on 6, 7, 8, 13. Free cells copied in order; last 4 entries stay 0. Index 9 holds 12 → (2, 2).'],
+ ['Bugs','Bug 2 (Stage 1)','Pressing the same button twice quickly turns the snake 180° through its own body.'],
+ ['Bugs','Fix for bug 2 (Stage 2)','Global boolean ~button_pressed~: set true on a press, reset only after the turn completes; presses while true are ignored.'],
+ ['Bugs','Bug 3 (Stage 1)','A length-4 snake chasing its tail gradually disappears.'],
+ ['Bugs','Fix for bug 3 (Stage 2)','Revisit the tail-erasing conditions in ~display_snake()~: the old tail ~snake[MAX_LENGTH]~ can be where the head is now, so only erase it if no current body element is on that pixel (reasoning, not an official answer).'],
+ // template / facts
+ ['Facts','~initialize_snake()~','Sets ~snake[0]~ to the new head and every other element (1..MAX_LENGTH) to (−1, −1) so ~display_snake()~ skips them.'],
+ ['Facts','~move_snake()~','Shifts elements from ~MAX_LENGTH~ down to index 1 (~snake[i] = snake[i-1]~), then sets ~snake[0] = new_head~.'],
+ ['Facts','~display_snake()~ (template)','Head on (15) if coordinates ≥ 0; then ~snake[MAX_LENGTH]~ off (0) if coordinates ≥ 0.'],
+ ['Facts','Speed formula','~sleep_period = max(sleep_period − sleep_reduction, sleep_minimum)~'],
+ ['Facts','Greyscale','~setDisplayMode(DISPLAY_MODE_GREYSCALE)~ is needed for different brightnesses to show.'],
+ ['Facts','Button events','~EVT_DOWN~, ~EVT_UP~, ~EVT_CLICK~, ~EVT_LONG_CLICK~, ~EVT_HOLD~, ~EVT_DOUBLE_CLICK~. The assignment uses CLICK.'],
+ ['Facts','Synchronous vs asynchronous','Polling ~isPressed()~ in a loop is synchronous. Listeners and handlers are asynchronous: the brief requires them.'],
+ ['Facts','Debugging example','Game ends at left/right borders but the snake disappears at the top: a runtime (logic) error, missing or wrong edge condition.'],
+ ['Facts','Game over and restart','Hitting a border scrolls the apples eaten and ends the game. The reset button on the back restarts; no handler needed.'],
+ ['Facts','Restrictions','C under CODAL; only the ~MicroBit~ object may be defined; structs and arrays allowed; no ~*~ or ~&~; pass by value; shared variables global; ~#include <MicroBit.h>~ only.'],
+ ['Facts','Eating the apple','Length +1 (max 4), new apple on any of 25 pixels (Stage 1), ~sleep_period~ down by 25 to the minimum.'],
+ // assembly
+ ['Assembly','~.syntax unified~','Added for linking ~empty_cells.S~ with C (Week 8 lab).'],
+ ['Assembly','~.global empty_cells~','Exports the symbol so the C code can call it.'],
+ ['Assembly','~.type empty_cells, %function~','Marks the symbol as a function.'],
+ ['Assembly','What to remove for linking','~.text~ (as the lab’s diff showed) and the whole ~_start~ section. Save as ~empty_cells.S~.'],
+ ['Assembly','~.word~','Defines 4-byte words, e.g. ~.word 2,2, 3,2, 4,2~ (coordinates) and ~.word 3~ (length).'],
+ ['Assembly','~.space 100~','100 cleared bytes = 25 output words.'],
+ ['Assembly','~_start~ in CPUlator','Loads the coordinate array address into r0, the length into r1, the output address into r2, then ~bl empty_cells~.'],
+ ['Assembly','~bl~ vs ~b~','~bl~ saves the return address in lr; plain ~b~ does not, so the callee could not return.'],
+ ['Assembly','Returning','~bx lr~; or ~push {…, lr}~ on entry and ~pop {…, pc}~ to return if r4 and above are used.'],
+ ['Assembly','Calling convention','Arguments in r0–r3; return value in r0.'],
+ ['Assembly','Stride','Each coordinate element is two 4-byte words, so step 8 bytes per element.'],
+ ['Assembly','C interface','~extern "C" { void empty_cells(struct pixel input_coord[], int snake_length, int output_array[]); }~ then pick a random element of ~output_array~ and convert back to (x, y).'],
+ ['Assembly','~empty_cells~ example','Snake (2,2), (3,2), (4,2) → 12, 13, 14. Output: the 22 values 0–11 and 15–24.'],
+ ['Assembly','~divrem~ (Week 8 lab)','While r0 >= r1, subtract r1 from r0 (~cmp~/~blt~/~sub~/~b~); return the remainder in r0.'],
+ ['Assembly','Inline assembly (Week 7 L3)','No ~.global~ or ~.type~, no ~bx lr~; labels need ~%=~ appended to stay unique.'],
+ // stage 4
+ ['Stage 4','Logo listener','~uBit.messageBus.listen(MICROBIT_ID_LOGO, MICROBIT_BUTTON_EVT_CLICK, handler)~; each touch switches autoplay on/off.'],
+ ['Stage 4','Autoplay vs pause','Autoplay overrides pause: A+B cannot pause while autoplay is on.'],
+ ['Stage 4','Autoplay function','New C function called while autoplay is on; updates ~direction~ from the apple’s position. Usual approach: close the x gap, then the y gap; never a 180° reversal.'],
+ // quiz day (added 2026-12-07 from the Week 9 lectures and the Week 10 quiz page)
+ ['Quiz day','What must you do before the quiz starts?','Upload the **final version** of your code (~main.cpp~ and the ~.S~ file) at the Week 10 submission point, just before you start the quiz. Have the latest version on your H-drive, because some students arrived in Week 9 without their work.'],
+ ['Quiz day','What gets you zero marks even if you answer well?','Missing the Week 9 or the Week 10 code upload, sitting the quiz outside your own timetabled session or lab room, or not returning the micro:bit and USB cable by the end of the quiz.'],
+ ['Quiz day','What do you need to bring?','ID: your University Card or the Profile screen in the iLancaster app.'],
+ ['Quiz day','How are CodeRunner questions laid out?','Often half a page of text with the key instruction in **bold**. The answer box already holds a template with comments, and the task may be a single line, e.g. "create the condition for this if statement". Read the bold text first; don’t spend five minutes reading for a 30-second answer.'],
+ ['Quiz day','Can you resubmit a CodeRunner answer?','Yes, with no penalty, until it passes. But 13 questions in an hour leaves little time for debugging.'],
+ ['Quiz day','What do you have during the quiz?','Nothing else: no access to your code, no micro:bit, all other windows closed. It must be your timetabled session in your assigned lab.'],
+ ['Quiz day','What should you NOT revise for this quiz?','The lectures in general. The lecturer said the quiz is "on the assignment only". Memory layout (Week 9) and build automation are not in it.'],
+ ['Quiz day','Marks per section','Stage 1 MCQs 7 (Q1–5), Stage 1 CodeRunner 18 (Q6–8), Stage 2 CodeRunner 7 (Q9–10), Stage 3 drag-and-drop 6 (Q11), Stage 4 MCQ + CodeRunner 12 (Q12–13). Running total 7 / 25 / 32 / 38 / 50.']
+].map(([tag, front, back], i) => ({id:'c' + i, tag, front, back}));
+
+/* =====================================================================
+   ENGINE
+   ===================================================================== */
+const SLOTS = {}; BANK.forEach(q => (SLOTS[q.slot] = SLOTS[q.slot] || []).push(q));
+const QI = {}; BANK.forEach(q => QI[q.id] = q);
+const secOf = slot => SECTIONS.find(s => s.slots.includes(slot));
+const stageOf = slot => slot <= 8 ? 1 : slot <= 10 ? 2 : slot === 11 ? 3 : 4;
+const TYPE_LABEL = {single:'Single answer', multi:'Multi-select', code:'CodeRunner (simulated)', dnd:'Drag and drop'};
+
+/* ---------- storage ---------- */
+const KEY = 'snakeRevisionQuiz.v1';
+function loadState() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { s = {}; }
+  s.answers = s.answers || {}; s.revealed = s.revealed || {};
+  s.best = s.best || {}; s.best.practice = s.best.practice || {};
+  s.review = Array.isArray(s.review) ? s.review : [];
+  s.flash = s.flash || {}; s.fc = s.fc || {filter:'All', idx:0};
+  s.prac = s.prac || {set:'1', idx:0};
+  return s;
+}
+let S = loadState();
+let storageOk = true;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOk = false; } }
+
+/* ---------- DOM helpers ---------- */
+let _uid = 0; const uid = () => 'u' + (++_uid);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'html') el.innerHTML = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; el.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return el;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => esc(s || '').replace(/~([^~]+)~/g, (m, c) => '<code>' + c + '</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+const say = msg => { const l = document.getElementById('live'); l.textContent = ''; setTimeout(() => l.textContent = msg, 30); };
+/* stable per-question shuffle so correct options are not always first */
+function seededOrder(n, seed) {
+  let x = 2166136261; for (const ch of seed) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; }
+  const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+  const a = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------- syntax colouring ---------- */
+const C_KW = new Set('if else for while return break continue struct const int void bool true false extern switch case default do char unsigned'.split(' '));
+const span = (c, t) => '<span class="' + c + '">' + t + '</span>';
+function hlC(src) {
+  const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(^[ \t]*#[^\n]*)|(\b\d+\b)|([A-Za-z_]\w*)|([\s\S])/gm;
+  const call = /\s*\(/y;
+  let out = '', m;
+  while ((m = re.exec(src))) {
+    const t = esc(m[0]);
+    if (m[1]) out += span('t-com', t);
+    else if (m[2]) out += span('t-str', t);
+    else if (m[3]) out += span('t-pre', t);
+    else if (m[4]) out += span('t-num', t);
+    else if (m[5]) {
+      const w = m[0]; let c = '';
+      if (C_KW.has(w)) c = 't-kw';
+      else if (/^[A-Z][A-Z0-9_]+$/.test(w)) c = 't-const';
+      else if (w === 'uBit' || w === 'MicroBit' || w === 'MicroBitEvent') c = 't-obj';
+      else { call.lastIndex = re.lastIndex; if (call.test(src)) c = 't-fn'; }
+      out += c ? span(c, t) : t;
+    } else out += t;
+  }
+  return out;
+}
+function hlASM(src) {
+  return String(src).split('\n').map(line => {
+    const re = /(@[^\n]*|\/\/[^\n]*)|(\.[A-Za-z_]\w*)|(%[A-Za-z]+)|(#-?\d+)|(=[A-Za-z_]\w*)|(\b(?:r1[0-5]|r[0-9]|sp|lr|pc)\b)|([A-Za-z_]\w*(?:%=)?:)|(\b\d+\b)|([A-Za-z_]\w*(?:%=)?)|([\s\S])/g;
+    let out = '', m, first = true;
+    while ((m = re.exec(line))) {
+      const t = esc(m[0]);
+      if (m[1]) out += span('t-com', t);
+      else if (m[2] || m[3]) { out += span('t-dir', t); first = false; }
+      else if (m[4] || m[8]) out += span('t-num', t);
+      else if (m[5] || m[7]) out += span('t-lbl', t);
+      else if (m[6]) out += span('t-reg', t);
+      else if (m[9]) { out += span(first ? 't-kw' : 't-lbl', t); first = false; }
+      else out += t;
+    }
+    return out;
+  }).join('\n');
+}
+const codeBlock = (src, lang, label) => h('pre', {class:'code', tabindex:'0', 'aria-label': label || 'Code'}, h('code', {html: lang === 'asm' ? hlASM(src) : hlC(src)}));
+
+/* ---------- marking ---------- */
+const correctIdx = q => q.options.map((o, i) => o.ok ? i : -1).filter(i => i >= 0);
+function scoreMCQ(q, r) {
+  const sel = (r && r.sel) || [], ok = correctIdx(q);
+  return (sel.length === ok.length && ok.every(i => sel.includes(i))) ? q.marks : 0;
+}
+const normAns = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, '');
+const FMT = {
+  xy:     {re:/^-?\d+,-?\d+$/, hint:'Format: x,y  e.g. 2,1 or -1,3'},
+  int:    {re:/^-?\d+$/, hint:'Format: a whole number'},
+  word:   {re:/^[a-z]+$/, hint:'Format: one word, lower case'},
+  pixels: {re:/^(none|-?\d+,-?\d+(;-?\d+,-?\d+)*;?)$/, hint:'Format: x,y;x,y;… in any order, or none'},
+  line:   {re:/^.+$/, hint:'Type only the code that replaces this TODO (spaces, a trailing ; and outer brackets are ignored)'}
+};
+const pixSet = s => [...new Set(s.replace(/;$/, '').split(';'))].sort().join(';');
+/* Gap-fill answers: drop a trailing ';' and any brackets that wrap the whole expression. */
+function normLine(s) {
+  let n = normAns(s).replace(/;+$/, '');
+  const wraps = x => { if (x[0] !== '(' || x[x.length - 1] !== ')') return false;
+    let d = 0; for (let i = 0; i < x.length; i++) { if (x[i] === '(') d++; else if (x[i] === ')') d--; if (d === 0 && i < x.length - 1) return false; } return true; };
+  while (n.length > 1 && wraps(n)) n = n.slice(1, -1);
+  return n;
+}
+function checkTrace(t, v) {
+  const n = normAns(v);
+  if (!FMT[t.fmt].re.test(n)) return false;
+  if (t.fmt === 'line') {
+    /* loose: brackets cannot change the meaning of this answer (e.g. a == b && c == d), so ignore them all */
+    const k = x => t.loose ? normLine(x).replace(/[()]/g, '') : normLine(x);
+    return t.ans.some(a => k(a) === k(v));
+  }
+  if (t.fmt === 'pixels') return t.ans.some(a => pixSet(normAns(a)) === pixSet(n));
+  return t.ans.some(a => normAns(a) === n);
+}
+const formatOk = (t, v) => FMT[t.fmt].re.test(normAns(v));
+const traceScore = (q, r) => q.traces.reduce((s, t, i) => s + (checkTrace(t, ((r && r.tr) || [])[i]) ? t.m : 0), 0);
+const rubricScore = (q, r) => q.rubric.reduce((s, it, i) => s + (((r && r.rb) || [])[i] ? it.m : 0), 0);
+const scoreDnd = (q, r) => q.gaps.filter(g => g.accept.includes(((r && r.place) || {})[g.id])).length;
+function scoreQ(q, r) {
+  if (q.type === 'single' || q.type === 'multi') return scoreMCQ(q, r);
+  if (q.type === 'code') return traceScore(q, r) + rubricScore(q, r);
+  if (q.type === 'dnd') return scoreDnd(q, r);
+  return 0;
+}
+function isAnswered(q, r) {
+  if (!r) return false;
+  if (q.type === 'single' || q.type === 'multi') return (r.sel || []).length > 0;
+  if (q.type === 'code') return (r.tr || []).some(v => normAns(v)) || (r.code != null && r.code !== (q.starter || ''));
+  if (q.type === 'dnd') return Object.keys(r.place || {}).length > 0;
+  return false;
+}
+
+/* ---------- bank validation (totals must be 7/25/32/38/50) ---------- */
+function validateBank() {
+  const errs = [];
+  for (const q of BANK) {
+    if (q.marks !== SLOT_MARKS[q.slot]) errs.push(q.id + ': marks ' + q.marks + ' != slot ' + SLOT_MARKS[q.slot]);
+    if (q.type === 'code') {
+      const t = q.traces.reduce((s, x) => s + x.m, 0) + q.rubric.reduce((s, x) => s + x.m, 0);
+      if (t !== q.marks) errs.push(q.id + ': trace+rubric ' + t + ' != ' + q.marks);
+      if (q.traces.length < 2 || q.traces.length > 4) errs.push(q.id + ': needs 2-4 traces');
+    }
+    if (q.type === 'dnd') {
+      if (q.gaps.length !== q.marks) errs.push(q.id + ': gaps != marks');
+      const d = q.blocks.filter(b => !q.gaps.some(g => g.accept.includes(b.id))).length;
+      if (d < 3 || d > 4) errs.push(q.id + ': distractors ' + d);
+    }
+    if ((q.type === 'single') && correctIdx(q).length !== 1) errs.push(q.id + ': single needs exactly 1 correct');
+    if (q.type === 'single' || q.type === 'multi') q.options.forEach((o, i) => { if (!o.ok && !o.why) errs.push(q.id + ': option ' + i + ' lacks reason'); });
+  }
+  for (let s = 1; s <= 13; s++) if (!SLOTS[s] || SLOTS[s].length < 3) errs.push('slot ' + s + ' has < 3 variants');
+  let cum = 0; const cums = [];
+  SECTIONS.forEach(sec => { const m = sec.slots.reduce((a, s) => a + SLOT_MARKS[s], 0); if (m !== sec.marks) errs.push('section ' + sec.n + ' sums to ' + m); cum += m; cums.push(cum); });
+  if (cums.join('/') !== '7/25/32/38/50') errs.push('cumulative ' + cums.join('/'));
+  errs.forEach(e => console.error('[bank]', e));
+  return {errors: errs, cumulative: cums};
+}
+/* Self-test: perfect answers must score full marks, empty answers 0. Run selfTest() in the console. */
+function perfectResp(q) {
+  if (q.type === 'single' || q.type === 'multi') return {sel: correctIdx(q)};
+  if (q.type === 'code') return {code:'', tr: q.traces.map(t => t.ans[0]), rb: q.rubric.map(() => true)};
+  const used = new Set(), place = {};
+  q.gaps.forEach(g => { const b = g.accept.find(x => !used.has(x)); used.add(b); place[g.id] = b; });
+  return {place};
+}
+function selfTest() {
+  const v = validateBank(), bad = [];
+  for (const q of BANK) {
+    const p = scoreQ(q, perfectResp(q)), z = scoreQ(q, {});
+    if (p !== q.marks || z !== 0) bad.push(q.id + ' perfect=' + p + ' empty=' + z + ' max=' + q.marks);
+  }
+  const perfectMock = SECTIONS.map(sec => sec.slots.reduce((a, s) => a + scoreQ(SLOTS[s][0], perfectResp(SLOTS[s][0])), 0));
+  return {questions: BANK.length, cards: CARDS.length, bankErrors: v.errors, cumulative: v.cumulative.join('/'), scoringErrors: bad, perfectBySection: perfectMock.join('/')};
+}
+window.selfTest = selfTest;
+
+/* ---------- shared question card ---------- */
+function reviewToggle(q) {
+  const on = S.review.includes(q.id);
+  const b = h('button', {type:'button', class:'btn small', 'aria-pressed': String(on)}, on ? 'Marked: review later' : 'Mark for review later');
+  b.addEventListener('click', () => {
+    const i = S.review.indexOf(q.id);
+    if (i >= 0) S.review.splice(i, 1); else S.review.push(q.id);
+    save();
+    const now = S.review.includes(q.id);
+    b.setAttribute('aria-pressed', String(now)); b.textContent = now ? 'Marked: review later' : 'Mark for review later';
+    document.dispatchEvent(new CustomEvent('reviewchange'));
+  });
+  return b;
+}
+
+function questionCard(q, ctx) {
+  // ctx: {num, mode:'mock'|'practice'|'results', resp, revealed, onChange(resp)}
+  let resp = ctx.resp ? JSON.parse(JSON.stringify(ctx.resp)) : {};
+  const sec = secOf(q.slot), hid = uid();
+  const card = h('article', {class:'qcard sec' + sec.n, 'aria-labelledby': hid});
+  card.append(h('div', {class:'qhead'},
+    h('h2', {id: hid}, 'Question ' + ctx.num),
+    h('span', {class:'chip'}, sec.name),
+    h('span', {class:'chip'}, q.marks + (q.marks === 1 ? ' mark' : ' marks')),
+    h('span', {class:'chip'}, TYPE_LABEL[q.type]),
+    h('span', {class:'spacer'}), reviewToggle(q)));
+  if (q.title) card.append(h('p', {class:'muted', style:'margin:.1rem 0 .4rem'}, h('strong', null, q.title)));
+  let scoreEl = null;
+  const change = r => { resp = r; ctx.onChange(r); if (scoreEl) fillFeedback(scoreEl, q, resp, ctx.mode); };
+  if (q.type === 'single' || q.type === 'multi') card.append(renderMCQ(q, resp, ctx, change));
+  else if (q.type === 'code') card.append(renderCode(q, resp, ctx, change));
+  else if (q.type === 'dnd') card.append(renderDnd(q, resp, ctx, change));
+  if (ctx.revealed) {
+    scoreEl = h('div', {class:'feedback', role:'status', tabindex:'-1'});
+    fillFeedback(scoreEl, q, resp, ctx.mode);
+    // feedback goes before the explanation
+    const ex = card.querySelector('.explain');
+    if (ex) ex.parentNode.insertBefore(scoreEl, ex); else card.append(scoreEl);
+  }
+  return card;
+}
+
+function fillFeedback(el, q, r, mode) {
+  const s = scoreQ(q, r);
+  el.className = 'feedback ' + (s === q.marks ? 'full' : s > 0 ? 'part' : 'zero');
+  el.textContent = 'Score: ' + s + ' / ' + q.marks;
+  let sub = '';
+  if (q.type === 'multi' && mode === 'practice') {
+    const sel = r.sel || [], ok = correctIdx(q);
+    const hit = sel.filter(i => ok.includes(i)).length, wrong = sel.filter(i => !ok.includes(i)).length;
+    sub = 'Partial-credit info (practice only): you ticked ' + hit + ' of ' + ok.length + ' correct options and ' + wrong + ' incorrect. Full marks need an exact match; anything else scores 0.';
+  } else if (q.type === 'code') {
+    sub = 'Trace questions ' + traceScore(q, r) + ' / ' + q.traces.reduce((a, t) => a + t.m, 0) + ' (auto-marked) + rubric ' + rubricScore(q, r) + ' / ' + q.rubric.reduce((a, t) => a + t.m, 0) + ' (self-marked: tick what your code does).';
+  } else if (q.type === 'dnd') {
+    sub = 'One mark per gap.';
+  }
+  if (sub) el.append(h('span', {class:'sub'}, sub));
+}
+
+function explainBox(q, extra) {
+  const box = h('div', {class:'explain'}, h('h3', null, 'Explanation'));
+  if (extra) box.append(extra);
+  if (q.explain) box.append(h('p', {html: fmt(q.explain)}));
+  if (q.cite) box.append(h('blockquote', null, h('strong', null, 'From the brief: '), h('span', {html: fmt(q.cite)})));
+  if (q.ambig) box.append(h('p', {class:'note'}, h('strong', null, 'Ambiguity: '), h('span', {html: fmt(q.ambig)})));
+  if (q.mine && q.mine.length) {
+    const dl = h('dl');
+    q.mine.forEach(k => { const m = MINE[k]; dl.append(h('dt', null, m.title), h('dd', {html: '<em>Yours:</em> ' + fmt(m.yours)}), h('dd', {html: '<em>The brief:</em> ' + fmt(m.brief)})); });
+    box.append(h('details', {class:'mine'}, h('summary', null, 'My implementation differs'), h('p', {class:'muted', style:'margin:.3rem 0'}, 'Answer from the brief, not from your own code.'), dl));
+  }
+  return box;
+}
+
+/* ---------- MCQ ---------- */
+function renderMCQ(q, resp, ctx, change) {
+  const multi = q.type === 'multi', wrap = h('div');
+  wrap.append(h('p', {class:'prompt', html: fmt(q.prompt)}));
+  const ins = multi ? 'Select all that apply.' : 'Select one answer.';
+  const fs = h('fieldset', {class:'opts'}, h('legend', {class:'instr'}, ins));
+  const name = uid(), sel = resp.sel || [];
+  seededOrder(q.options.length, q.id).forEach(i => { const o = q.options[i];
+    const id = uid();
+    const inp = h('input', {type: multi ? 'checkbox' : 'radio', name, id, value: String(i)});
+    inp.checked = sel.includes(i);
+    if (ctx.revealed) inp.disabled = true;
+    inp.addEventListener('change', () => {
+      const s = [...fs.querySelectorAll('input')].filter(x => x.checked).map(x => +x.value);
+      change(Object.assign({}, resp, {sel: s}));
+    });
+    const body = h('span', null, h('span', {html: fmt(o.t)}));
+    const lab = h('label', {class:'opt', for: id}, inp, body);
+    if (ctx.revealed) {
+      const picked = sel.includes(i);
+      if (o.ok) { lab.classList.add('ok'); body.prepend(h('span', {class:'tag'}, picked ? 'Correct, ticked.' : 'Correct, not ticked.')); }
+      else if (picked) { lab.classList.add('bad'); body.prepend(h('span', {class:'tag'}, 'Wrong, ticked.')); }
+      if (!o.ok && o.why) body.append(h('span', {class:'why', html: 'Why wrong: ' + fmt(o.why)}));
+      if (o.ok && o.why) body.append(h('span', {class:'why', html: fmt(o.why)}));
+    }
+    fs.append(lab);
+  });
+  wrap.append(fs);
+  if (ctx.revealed) wrap.append(explainBox(q));
+  return wrap;
+}
+
+/* ---------- CodeRunner simulation ---------- */
+function tabIndent(ta) {
+  let escaped = false;
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { escaped = true; return; }
+    if (e.key !== 'Tab') { if (e.key !== 'Shift') escaped = false; return; }
+    if (escaped) { escaped = false; return; }  // Esc then Tab leaves the editor
+    e.preventDefault();
+    const s = ta.selectionStart, en = ta.selectionEnd, v = ta.value;
+    const ls = v.lastIndexOf('\n', s - 1) + 1;
+    if (e.shiftKey) {
+      let le = v.indexOf('\n', en); if (le < 0) le = v.length;
+      const blk = v.slice(ls, le), first = (blk.match(/^ {1,4}/) || [''])[0].length;
+      const out = blk.replace(/^ {1,4}/gm, '');
+      ta.value = v.slice(0, ls) + out + v.slice(le);
+      if (s === en) ta.selectionStart = ta.selectionEnd = Math.max(ls, s - first);
+      else { ta.selectionStart = ls; ta.selectionEnd = ls + out.length; }
+    } else if (s !== en && v.slice(s, en).includes('\n')) {
+      const blk = v.slice(ls, en), out = blk.replace(/^/gm, '    ');
+      ta.value = v.slice(0, ls) + out + v.slice(en);
+      ta.selectionStart = ls; ta.selectionEnd = ls + out.length;
+    } else {
+      ta.setRangeText('    ', s, en, 'end');
+    }
+    ta.dispatchEvent(new Event('input'));
+  });
+}
+
+function renderCode(q, resp, ctx, change) {
+  const wrap = h('div');
+  const r = () => Object.assign({code: q.starter || '', tr: [], rb: []}, resp);
+  wrap.append(h('p', {class:'prompt', html: fmt(q.task)}));
+  wrap.append(h('div', {class:'subhead'}, 'Given code (keep these headers)'), codeBlock(q.given, 'c', 'Given code'));
+  const edId = uid();
+  wrap.append(h('label', {class:'subhead', for: edId, style:'display:block'}, 'Your answer'));
+  wrap.append(h('p', {class:'muted', style:'margin:.1rem 0 .3rem;font-size:.85rem'}, 'Tab indents, Shift+Tab outdents. Press Esc then Tab to leave the editor. Code is not compiled: the trace questions and rubric are what get marked.'));
+  const ta = h('textarea', {class:'editor', id: edId, spellcheck:'false', autocapitalize:'off', autocomplete:'off'});
+  ta.value = r().code;
+  tabIndent(ta);
+  ta.addEventListener('input', () => { resp = Object.assign(r(), {code: ta.value}); change(resp); });
+  wrap.append(ta);
+
+  wrap.append(h('div', {class:'subhead'}, 'Trace questions (auto-marked, strict format)'));
+  const ol = h('ol', {class:'traces'});
+  q.traces.forEach((t, i) => {
+    const id = uid(), val = (r().tr || [])[i] || '';
+    const inp = h('input', {type:'text', id, autocomplete:'off', spellcheck:'false', 'aria-describedby': id + 'h'});
+    inp.value = val;
+    if (ctx.revealed) inp.readOnly = true;
+    inp.addEventListener('input', () => { const tr2 = (r().tr || []).slice(); tr2[i] = inp.value; resp = Object.assign(r(), {tr: tr2}); change(resp); });
+    const li = h('li', null, h('label', {for: id, html: fmt(t.q) + ' <span class="muted">[' + t.m + ']</span>'}), h('div', {style:'margin-top:.3rem'}, inp, h('span', {class:'hint', id: id + 'h'}, FMT[t.fmt].hint)));
+    if (ctx.revealed) {
+      const ok = checkTrace(t, val);
+      li.classList.add(ok ? 'ok' : 'bad');
+      const shown = t.fmt === 'line' ? t.ans[0] + (t.ans.length > 1 ? '  (equivalent forms such as ' + t.ans.slice(1, 3).join(', ') + ' are also accepted)' : '') : t.ans.join(' or ');
+      li.append(h('span', {class:'res'}, ok ? 'Correct.' : (normAns(val) && !formatOk(t, val) ? 'Format not recognised. ' : 'Incorrect. ') + 'Expected: ' + shown));
+    }
+    ol.append(li);
+  });
+  wrap.append(ol);
+
+  if (ctx.revealed) {
+    const extra = h('div');
+    extra.append(h('div', {class:'subhead'}, 'Model answer'), codeBlock(q.model, 'c', 'Model answer'));
+    const fs = h('fieldset', {class:'rubric', style:'border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem'},
+      h('legend', {class:'instr'}, 'Self-marking rubric: tick each point your code meets (counts toward the score)'));
+    q.rubric.forEach((it, i) => {
+      const id = uid(), cb = h('input', {type:'checkbox', id});
+      cb.checked = !!(r().rb || [])[i];
+      cb.addEventListener('change', () => { const rb2 = (r().rb || []).slice(); rb2[i] = cb.checked; resp = Object.assign(r(), {rb: rb2}); change(resp); });
+      fs.append(h('label', {for: id}, cb, h('span', {html: fmt(it.t) + ' <span class="muted">[' + it.m + ']</span>'})));
+    });
+    if (q.rubric.length) extra.append(fs);
+    wrap.append(explainBox(q, extra));
+  }
+  return wrap;
+}
+
+/* ---------- Drag and drop (Stage 3) ---------- */
+function renderDnd(q, resp, ctx, change) {
+  const wrap = h('div');
+  const r = Object.assign({place: {}, order: null}, resp);
+  r.place = Object.assign({}, r.place);
+  if (!r.order || r.order.length !== q.blocks.length) { r.order = shuffle(q.blocks.map(b => b.id)); if (!ctx.revealed) change(JSON.parse(JSON.stringify(r))); }
+  const B = id => q.blocks.find(b => b.id === id);
+  const gapNo = gid => q.gaps.findIndex(g => g.id === gid) + 1;
+  let selected = null;
+  const locked = !!ctx.revealed;
+  wrap.append(h('p', {class:'prompt', html: fmt(q.prompt)}));
+  if (!locked) wrap.append(h('p', {class:'muted', style:'font-size:.88rem;margin:.1rem 0 .5rem'}, 'Drag a block onto a gap (mouse, trackpad or touch). Keyboard: select a block with Enter or Space, then select a gap. Select a filled gap with no block selected to return its block to the pool. Esc cancels a selection.'));
+  const fig = h('div', {class:'asm-img', role:'group', 'aria-label':'Assembly program shown as an image, with numbered gaps'});
+  const pool = h('div', {class:'pool', role:'group', 'aria-label':'Block pool'});
+  wrap.append(fig, h('div', {class:'subhead'}, 'Blocks'), pool);
+  const commit = () => change(JSON.parse(JSON.stringify(r)));
+
+  function place(bid, gid) {
+    for (const g in r.place) if (r.place[g] === bid) delete r.place[g];
+    r.place[gid] = bid; selected = null; commit(); draw();
+    say('Placed ' + B(bid).t + ' in gap ' + gapNo(gid) + '.');
+    const el = fig.querySelector('[data-gap="' + gid + '"]'); if (el) el.focus();
+  }
+  function unplace(gid) {
+    const bid = r.place[gid]; delete r.place[gid]; commit(); draw();
+    say('Returned ' + B(bid).t + ' to the pool.');
+    const el = fig.querySelector('[data-gap="' + gid + '"]'); if (el) el.focus();
+  }
+  function gapEl(gid) {
+    const bid = r.place[gid], n = gapNo(gid), gap = q.gaps.find(g => g.id === gid);
+    const btn = h('button', {type:'button', class:'gap' + (bid ? ' filled' : ''), 'data-gap': gid,
+      'aria-label': 'Gap ' + n + (bid ? ': ' + B(bid).t : ', empty')},
+      h('span', {class:'gapno', 'aria-hidden':'true'}, n),
+      bid ? h('span', {html: hlASM(B(bid).t)}) : h('span', {class:'gapempty', 'aria-hidden':'true'}, 'gap ' + n));
+    if (locked) {
+      const ok = gap.accept.includes(bid);
+      btn.classList.add(ok ? 'ok' : 'bad'); btn.disabled = true;
+      btn.setAttribute('aria-label', 'Gap ' + n + ': ' + (bid ? B(bid).t : 'empty') + (ok ? ', correct' : ', incorrect; correct: ' + gap.accept.map(a => B(a).t).join(' / ')));
+      if (!ok) btn.append(h('span', {class:'corr'}, '→ ' + gap.accept.map(a => B(a).t).join(' / ')));
+    } else {
+      btn.addEventListener('click', () => {
+        if (selected) place(selected, gid);
+        else if (bid) unplace(gid);
+        else say('Select a block first.');
+      });
+    }
+    return btn;
+  }
+  function blockEl(bid) {
+    const b = B(bid);
+    const el = h('button', {type:'button', class:'block', 'data-block': bid, 'aria-pressed': String(selected === bid), html: hlASM(b.t)});
+    if (locked) { el.disabled = true; return el; }
+    let suppress = false;
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const sx = e.clientX, sy = e.clientY; let ghost = null, over = null;
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      const move = ev => {
+        if (!ghost) {
+          if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+          ghost = el.cloneNode(true); ghost.classList.add('ghost'); ghost.removeAttribute('data-block'); ghost.setAttribute('aria-hidden', 'true');
+          document.body.append(ghost); el.classList.add('dragging');
+        }
+        ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+        const t = document.elementFromPoint(ev.clientX, ev.clientY);
+        const g = t && t.closest ? t.closest('.gap') : null;
+        if (over && over !== g) over.classList.remove('over');
+        over = (g && fig.contains(g)) ? g : null;
+        if (over) over.classList.add('over');
+      };
+      const up = ev => {
+        el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        if (ghost) {
+          ghost.remove(); el.classList.remove('dragging'); suppress = true;
+          if (over) { over.classList.remove('over'); if (ev.type === 'pointerup') place(bid, over.dataset.gap); }
+        }
+      };
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    });
+    el.addEventListener('click', () => {
+      if (suppress) { suppress = false; return; }
+      selected = selected === bid ? null : bid;
+      pool.querySelectorAll('.block').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.block === selected)));
+      say(selected ? 'Selected ' + b.t + '. Now choose a gap.' : 'Selection cleared.');
+    });
+    el.addEventListener('keydown', e => { if (e.key === 'Escape' && selected) { selected = null; el.setAttribute('aria-pressed', 'false'); say('Selection cleared.'); } });
+    return el;
+  }
+  function draw() {
+    fig.replaceChildren(h('div', {class:'cap', 'aria-hidden':'true'}, 'Figure: assembly listing (an image in the real quiz)'));
+    q.asm.forEach((line, i) => {
+      const row = h('div', {class:'ln'}, h('span', {class:'lnno', 'aria-hidden':'true'}, String(i + 1)));
+      (Array.isArray(line) ? line : [line]).forEach(seg => {
+        if (typeof seg === 'string') row.append(h('span', {html: hlASM(seg) || ' '}));
+        else row.append(gapEl(seg.gap));
+      });
+      fig.append(row);
+    });
+    const placed = new Set(Object.values(r.place));
+    pool.replaceChildren(...r.order.filter(id => !placed.has(id)).map(blockEl));
+    if (!pool.children.length) pool.append(h('span', {class:'muted'}, 'All blocks used.'));
+  }
+  draw();
+  if (locked) {
+    const list = h('ul', {class:'blocklist'});
+    q.blocks.forEach(b => {
+      const g = q.gaps.filter(x => x.accept.includes(b.id)).map(x => gapNo(x.id));
+      list.append(h('li', null, h('code', {html: hlASM(b.t)}), ' ', h('span', {class:'muted'}, g.length ? '(gap ' + g.join('/') + ') ' : '(not used) '), h('span', {html: fmt(b.why)})));
+    });
+    wrap.append(explainBox(q, h('div', null, h('div', {class:'subhead'}, 'Every block'), list)));
+  }
+  return wrap;
+}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+const main = document.getElementById('main');
+let timerId = null;
+function setView(v) { S.view = v; save(); render(); main.focus({preventScroll:true}); window.scrollTo(0, 0); }
+let navRedraw = null;
+document.addEventListener('reviewchange', () => {
+  if (navRedraw) navRedraw();
+  const b = document.querySelector('[data-set="review"]'); if (b) b.textContent = 'Review later (' + S.review.length + ')';
+});
+function render() {
+  clearInterval(timerId); timerId = null; navRedraw = null;
+  const v = S.view || 'mock';
+  document.querySelectorAll('nav.tabs [data-view]').forEach(b => { if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  main.replaceChildren();
+  ({mock: viewMock, practice: viewPractice, flash: viewFlash, progress: viewProgress})[v](main);
+}
+
+function formatTable() {
+  const t = h('table', null, h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Section'), h('th', null, 'Questions'), h('th', {class:'num'}, 'Marks'), h('th', {class:'num'}, 'Cumulative'), h('th', null, 'Type'))));
+  const tb = h('tbody'); let cum = 0, qn = 1;
+  SECTIONS.forEach(s => { cum += s.marks; const a = qn, b = qn + s.slots.length - 1; qn = b + 1;
+    tb.append(h('tr', null, h('td', null, s.n), h('td', null, s.name), h('td', null, a === b ? 'Q' + a : 'Q' + a + '–' + b), h('td', {class:'num'}, s.marks), h('td', {class:'num'}, cum), h('td', null, s.kind))); });
+  t.append(tb); return t;
+}
+
+/* ---------- Mock exam ---------- */
+const MOCK_MS = 60 * 60 * 1000;
+function startMock() {
+  const ids = []; for (let s = 1; s <= 13; s++) { const v = SLOTS[s]; ids.push(v[Math.floor(Math.random() * v.length)].id); }
+  S.mock = {ids, start: Date.now(), end: Date.now() + MOCK_MS, resp: {}, cur: 0, submitted: false};
+  save(); render();
+}
+function mockTotals(M) {
+  const per = SECTIONS.map(sec => ({sec, max: sec.marks, score: M.ids.map(id => QI[id]).filter(q => sec.slots.includes(q.slot)).reduce((a, q) => a + scoreQ(q, M.resp[q.id]), 0)}));
+  return {per, total: per.reduce((a, p) => a + p.score, 0)};
+}
+function recordMock() {
+  const M = S.mock;
+  M.ids.forEach(id => { const q = QI[id]; S.answers[id] = {resp: M.resp[id] || {}, score: scoreQ(q, M.resp[id]), max: q.marks, ts: Date.now(), from: 'mock'}; });
+  const t = mockTotals(M).total;
+  if (S.best.mock == null || t > S.best.mock) S.best.mock = t;
+  save();
+}
+function submitMock(auto) {
+  const M = S.mock; if (!M || M.submitted) return;
+  M.submitted = true; M.submittedAt = Math.min(Date.now(), M.end); M.auto = !!auto;
+  recordMock(); render(); window.scrollTo(0, 0);
+  say(auto ? 'Time is up. The exam was submitted.' : 'Exam submitted.');
+}
+function viewMock(root) {
+  const M = S.mock;
+  if (!M || !Array.isArray(M.ids)) return mockStart(root);
+  if (!M.submitted) { if (Date.now() >= M.end) { submitMock(true); return; } return mockExam(root); }
+  return mockResults(root);
+}
+function mockStart(root) {
+  const p = h('section', {class:'panel'}, h('h2', null, 'Mock exam'),
+    h('p', null, '1 hour, 13 questions, 50 marks, five sections. Each slot is drawn at random from 3 or more variants. No feedback until you submit. You won’t see your own code or have the micro:bit.'),
+    formatTable(),
+    h('p', {class:'note'}, h('strong', null, 'From the lecturer (Week 9 L3): '), 'CodeRunner questions can be half a page long. Key text is in bold, and the answer box already contains a template with comments; sometimes you only write one line, such as an if condition. Skim the text, read the bold part, then go straight to the box. Questions marked “Gap-fill” practise this layout. On the day: upload your final code before starting, bring ID, and return the micro:bit and cable.'),
+    h('p', {class:'note'}, h('strong', null, 'Assumption: '), 'the source gives marks per section only. This mock splits them as Q1 2, Q2 1, Q3 2, Q4 1, Q5 1; Q6–8 6 each; Q9 4, Q10 3; Q11 6 (one per gap); Q12 4, Q13 8.'),
+    h('p', null, 'Multi-select questions need every correct option ticked and no wrong ones for any marks. CodeRunner is simulated: write your code, answer the trace questions (auto-marked), then after submitting tick the rubric (self-marked; counts toward the score).'),
+    h('p', {class:'muted'}, 'Best mock score: ' + (S.best.mock == null ? 'none yet' : S.best.mock + ' / 50')));
+  const row = h('div', {class:'row'});
+  if (S.mock && !S.mock.submitted) row.append(h('button', {type:'button', class:'btn primary', onclick: () => render()}, 'Resume exam'));
+  row.append(h('button', {type:'button', class:'btn' + (S.mock && !S.mock.submitted ? '' : ' primary'), onclick: () => {
+    if (S.mock && !S.mock.submitted && !confirm('Discard the exam in progress and start a new one?')) return; startMock(); }}, 'Start a new mock exam'));
+  p.append(row); root.append(p);
+}
+function fmtTime(ms) { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function mockExam(root) {
+  const M = S.mock; M.cur = Math.min(Math.max(M.cur || 0, 0), 12);
+  const timer = h('span', {class:'timer', role:'timer', 'aria-label':'Time remaining'}, fmtTime(M.end - Date.now()));
+  const bar = h('div', {class:'exambar'}, h('span', null, 'Time left '), timer, h('span', {class:'spacer'}),
+    h('span', {class:'muted'}, 'Question ' + (M.cur + 1) + ' of 13'),
+    h('button', {type:'button', class:'btn primary', onclick: () => {
+      const un = M.ids.filter(id => !isAnswered(QI[id], M.resp[id])).length;
+      if (confirm('Submit the exam?' + (un ? ' ' + un + ' question(s) look unanswered.' : ''))) submitMock(false);
+    }}, 'Submit exam'));
+  const nav = h('nav', {class:'qnav', 'aria-label':'Questions'});
+  const drawNav = () => {
+    nav.replaceChildren(...M.ids.map((id, i) => {
+      const q = QI[id];
+      const b = h('button', {type:'button', class:'btn sec' + secOf(q.slot).n + (isAnswered(q, M.resp[id]) ? ' answered' : '') + (S.review.includes(id) ? ' flag' : ''),
+        'aria-label': 'Question ' + (i + 1) + (isAnswered(q, M.resp[id]) ? ', answered' : ', not answered') + (S.review.includes(id) ? ', marked for review' : ''),
+        'aria-current': i === M.cur ? 'page' : null, onclick: () => { M.cur = i; save(); render(); }}, String(i + 1));
+      return b;
+    }));
+  };
+  drawNav();
+  navRedraw = drawNav;
+  const q = QI[M.ids[M.cur]];
+  const card = questionCard(q, {num: M.cur + 1, mode: 'mock', resp: M.resp[q.id], revealed: false,
+    onChange: r => { M.resp[q.id] = r; save(); drawNav(); }});
+  const pn = h('div', {class:'row'},
+    h('button', {type:'button', class:'btn', disabled: M.cur === 0, onclick: () => { M.cur--; save(); render(); window.scrollTo(0, 0); }}, 'Previous'),
+    h('span', {class:'spacer'}),
+    h('button', {type:'button', class:'btn', disabled: M.cur === 12, onclick: () => { M.cur++; save(); render(); window.scrollTo(0, 0); }}, 'Next'));
+  root.append(bar, nav, card, pn);
+  let warned = {};
+  timerId = setInterval(() => {
+    const left = M.end - Date.now();
+    timer.textContent = fmtTime(left);
+    timer.classList.toggle('low', left < 5 * 60000);
+    for (const m of [10, 5, 1]) if (left <= m * 60000 && left > m * 60000 - 1500 && !warned[m]) { warned[m] = 1; say(m + ' minute' + (m > 1 ? 's' : '') + ' left.'); }
+    if (left <= 0) submitMock(true);
+  }, 1000);
+}
+function cumBar(per) {
+  const wrap = h('div', {class:'cumbar', role:'img', 'aria-label': 'Cumulative marks by section: ' + per.map(p => p.sec.name + ' ' + p.score + ' of ' + p.max).join('; ')});
+  const track = h('div', {class:'cumtrack'}); const ticks = h('div', {class:'cumticks', 'aria-hidden':'true'}, h('span', {style:'left:0;transform:none'}, '0'));
+  let cum = 0;
+  per.forEach((p, i) => {
+    const seg = h('div', {class:'cumseg', style:'width:' + (p.max / 50 * 100) + '%'},
+      h('div', {class:'cumfill', style:'width:' + (p.score / p.max * 100) + '%;background:var(--s' + (i + 1) + ')'}),
+      h('div', {class:'lbl'}, p.score + '/' + p.max));
+    track.append(seg); cum += p.max;
+    ticks.append(h('span', {style:'left:' + (cum / 50 * 100) + '%' + (cum === 50 ? ';transform:translateX(-100%)' : '')}, String(cum)));
+  });
+  wrap.append(track, ticks); return wrap;
+}
+function mockResults(root) {
+  const M = S.mock;
+  const sum = h('section', {class:'panel', 'aria-labelledby':'resH'});
+  const drawSummary = () => {
+    const t = mockTotals(M);
+    const used = Math.round(((M.submittedAt || Date.now()) - M.start) / 60000);
+    sum.replaceChildren(h('h2', {id:'resH'}, 'Mock exam results'),
+      h('p', null, h('span', {class:'big'}, t.total + ' / 50'), '  ', h('span', {class:'muted'}, '(' + Math.round(t.total / 50 * 100) + '%) · time used ' + used + ' min' + (M.auto ? ' · auto-submitted when time ran out' : '') + ' · best ' + (S.best.mock == null ? '–' : S.best.mock) + ' / 50')),
+      h('p', {class:'muted'}, 'CodeRunner scores include your rubric ticks below; the totals update as you tick.'));
+    const tb = h('tbody'); let cum = 0, cs = 0;
+    t.per.forEach(p => { cum += p.max; cs += p.score; tb.append(h('tr', null, h('td', null, p.sec.n), h('td', null, p.sec.name), h('td', {class:'num'}, p.score + ' / ' + p.max), h('td', {class:'num'}, cs + ' / ' + cum))); });
+    sum.append(h('table', null, h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Section'), h('th', {class:'num'}, 'Score'), h('th', {class:'num'}, 'Cumulative'))), tb));
+    sum.append(h('h3', null, 'Cumulative bar'), cumBar(t.per));
+    sum.append(h('div', {class:'row'}, h('button', {type:'button', class:'btn primary', onclick: () => { startMock(); }}, 'Start a new mock exam')));
+  };
+  drawSummary();
+  root.append(sum);
+  M.ids.forEach((id, i) => {
+    const q = QI[id];
+    root.append(questionCard(q, {num: i + 1, mode: 'results', resp: M.resp[id] || {}, revealed: true, onChange: r => {
+      M.resp[id] = r; recordMock(); drawSummary(); }}));
+  });
+}
+
+/* ---------- Practice by stage ---------- */
+const SETS = [
+  {id:'1', label:'Stage 1', slots:[1,2,3,4,5,6,7,8]},
+  {id:'2', label:'Stage 2', slots:[9,10]},
+  {id:'3', label:'Stage 3', slots:[11]},
+  {id:'4', label:'Stage 4', slots:[12,13]},
+  {id:'review', label:'Review later'},
+  {id:'all', label:'All questions', slots:[1,2,3,4,5,6,7,8,9,10,11,12,13]}
+];
+function setQuestions(id) {
+  if (id === 'review') return BANK.filter(q => S.review.includes(q.id));
+  const set = SETS.find(s => s.id === id) || SETS[0];
+  return BANK.filter(q => set.slots.includes(q.slot));
+}
+function practiceStats(qs) {
+  let sc = 0, mx = 0, done = 0;
+  qs.forEach(q => { mx += q.marks; if (S.revealed[q.id]) { done++; sc += scoreQ(q, (S.answers[q.id] || {}).resp); } });
+  return {sc, mx, done, n: qs.length};
+}
+function updateBestPractice(setId, qs) {
+  const st = practiceStats(qs); if (!st.mx) return;
+  const pct = Math.round(st.sc / st.mx * 100);
+  if (S.best.practice[setId] == null || pct > S.best.practice[setId]) S.best.practice[setId] = pct;
+}
+function viewPractice(root) {
+  const P = S.prac;
+  const sel = h('div', {class:'row', role:'group', 'aria-label':'Choose a stage'});
+  SETS.forEach(s => sel.append(h('button', {type:'button', class:'btn', 'data-set': s.id, 'aria-pressed': String(P.set === s.id), onclick: () => { P.set = s.id; P.idx = 0; save(); render(); }},
+    s.label + (s.id === 'review' ? ' (' + S.review.length + ')' : ''))));
+  const head = h('section', {class:'panel'}, h('h2', null, 'Practice by stage'),
+    h('p', {class:'muted'}, 'Immediate feedback after each question. Every variant of each slot is included. Explanations cite the brief.'), sel);
+  root.append(head);
+  const qs = setQuestions(P.set);
+  if (!qs.length) { root.append(h('p', {class:'panel'}, 'No questions marked for review yet. Use "Mark for review later" on any question.')); return; }
+  P.idx = Math.min(Math.max(P.idx || 0, 0), qs.length - 1);
+  const stats = h('p', {class:'muted', 'aria-live':'polite'});
+  const drawStats = () => { const st = practiceStats(qs); stats.textContent = 'Checked ' + st.done + ' of ' + st.n + ' · score on checked questions ' + st.sc + ' / ' + qs.filter(q => S.revealed[q.id]).reduce((a, q) => a + q.marks, 0) + ' · set total ' + st.mx + ' marks · best ' + (S.best.practice[P.set] == null ? '–' : S.best.practice[P.set] + '%'); };
+  drawStats(); head.append(stats);
+  const nav = h('nav', {class:'qnav', 'aria-label':'Questions in this set'});
+  qs.forEach((q, i) => {
+    let st = '';
+    if (S.revealed[q.id]) { const s = scoreQ(q, (S.answers[q.id] || {}).resp); st = s === q.marks ? ' st-full' : s > 0 ? ' st-part' : ' st-zero'; }
+    nav.append(h('button', {type:'button', class:'btn sec' + secOf(q.slot).n + st + (S.review.includes(q.id) ? ' flag' : ''), 'aria-current': i === P.idx ? 'page' : null,
+      'aria-label': 'Question ' + (i + 1) + ' (slot Q' + q.slot + ')' + (S.revealed[q.id] ? ', checked' : ''), onclick: () => { P.idx = i; save(); render(); }}, String(i + 1)));
+  });
+  root.append(nav);
+  const q = qs[P.idx];
+  const entry = S.answers[q.id] || {};
+  const revealed = !!S.revealed[q.id];
+  const card = questionCard(q, {num: (P.idx + 1) + ' of ' + qs.length + ' (exam slot Q' + q.slot + ')', mode: 'practice', resp: entry.from === 'mock' ? undefined : entry.resp, revealed,
+    onChange: r => {
+      const e = S.answers[q.id] = Object.assign({}, S.answers[q.id], {resp: r, max: q.marks, from: 'practice'});
+      if (S.revealed[q.id]) { e.score = scoreQ(q, r); e.ts = Date.now(); updateBestPractice(P.set, qs); drawStats(); }
+      save();
+    }});
+  root.append(card);
+  const ctr = h('div', {class:'row'});
+  ctr.append(h('button', {type:'button', class:'btn', disabled: P.idx === 0, onclick: () => { P.idx--; save(); render(); window.scrollTo(0, 0); }}, 'Previous'));
+  if (!revealed) {
+    ctr.append(h('button', {type:'button', class:'btn primary', onclick: () => {
+      const e = S.answers[q.id] = Object.assign({}, S.answers[q.id], {max: q.marks});
+      e.resp = (e.from === 'mock' || !e.resp) ? {} : e.resp; e.score = scoreQ(q, e.resp); e.ts = Date.now(); e.from = 'practice';
+      S.revealed[q.id] = true; updateBestPractice(P.set, qs); save(); render();
+      const fb = main.querySelector('.feedback'); if (fb) fb.focus();
+    }}, q.type === 'code' ? 'Submit code and traces' : 'Check answer'));
+  } else {
+    ctr.append(h('button', {type:'button', class:'btn', onclick: () => { delete S.revealed[q.id]; const e = S.answers[q.id]; if (e && e.resp && q.type === 'code') e.resp.rb = []; save(); render(); }}, q.type === 'code' ? 'Resubmit (no penalty)' : 'Try again'));
+  }
+  ctr.append(h('span', {class:'spacer'}), h('button', {type:'button', class:'btn', disabled: P.idx === qs.length - 1, onclick: () => { P.idx++; save(); render(); window.scrollTo(0, 0); }}, 'Next'));
+  root.append(ctr);
+}
+
+/* ---------- Flashcards ---------- */
+function viewFlash(root) {
+  const F = S.fc;
+  const tags = ['All', ...new Set(CARDS.map(c => c.tag))];
+  if (!tags.includes(F.filter)) F.filter = 'All';
+  const deck = () => {
+    let d = CARDS.filter(c => F.filter === 'All' || c.tag === F.filter);
+    if (F.order && F.order.length) { const pos = new Map(F.order.map((id, i) => [id, i])); d = d.slice().sort((a, b) => (pos.get(a.id) ?? 0) - (pos.get(b.id) ?? 0)); }
+    return d;
+  };
+  const known = () => CARDS.filter(c => S.flash[c.id] === 'known').length;
+  const filt = h('div', {class:'row', role:'group', 'aria-label':'Card topic'});
+  tags.forEach(t => filt.append(h('button', {type:'button', class:'btn small', 'aria-pressed': String(F.filter === t), onclick: () => { F.filter = t; F.idx = 0; F.flipped = false; save(); render(); }}, t + ' (' + (t === 'All' ? CARDS.length : CARDS.filter(c => c.tag === t).length) + ')')));
+  const counts = h('p', {class:'muted'});
+  const drawCounts = () => counts.textContent = 'Known ' + known() + ' of ' + CARDS.length + ' · best ' + (S.best.flash == null ? 0 : S.best.flash) + ' · keys: Space/Enter flip, ← → move, K known, A again';
+  drawCounts();
+  root.append(h('section', {class:'panel'}, h('h2', null, 'Flashcards'), h('p', {class:'muted'}, 'Every required MicroBit method, named variable/constant, the direction convention, the three bugs and their fixes, the assembly directives and the must-know facts.'), filt, counts));
+  const d = deck(); F.idx = Math.min(Math.max(F.idx || 0, 0), d.length - 1);
+  const c = d[F.idx];
+  const cardBtn = h('button', {type:'button', class:'card3d' + (S.flash[c.id] === 'known' ? ' known' : ''), 'aria-pressed': String(!!F.flipped), 'aria-label': 'Flashcard ' + (F.idx + 1) + ' of ' + d.length + '. Press to ' + (F.flipped ? 'hide' : 'show') + ' the answer.'});
+  const fill = () => {
+    cardBtn.replaceChildren(h('div', {class:'side'}, c.tag + ' · ' + (F.idx + 1) + ' / ' + d.length + (S.flash[c.id] ? ' · ' + (S.flash[c.id] === 'known' ? 'known' : 'again') : '')),
+      h('div', {class:'front', html: fmt(c.front)}),
+      F.flipped ? h('div', {class:'back', html: fmt(c.back)}) : h('div', {class:'back muted'}, 'Press to reveal'));
+    cardBtn.setAttribute('aria-pressed', String(!!F.flipped));
+  };
+  fill();
+  const flip = () => { F.flipped = !F.flipped; save(); fill(); if (F.flipped) say(c.back.replace(/~/g, '')); };
+  cardBtn.addEventListener('click', flip);
+  const mark = v => { S.flash[c.id] = v; const k = known(); if (S.best.flash == null || k > S.best.flash) S.best.flash = k; save(); move(1); };
+  const move = dlt => { F.idx = (F.idx + dlt + d.length) % d.length; F.flipped = false; save(); render(); const b = main.querySelector('.card3d'); if (b) b.focus(); };
+  const ctr = h('div', {class:'row', style:'margin-top:.7rem'},
+    h('button', {type:'button', class:'btn', onclick: () => move(-1)}, 'Previous'),
+    h('button', {type:'button', class:'btn', onclick: () => mark('again')}, 'Again'),
+    h('button', {type:'button', class:'btn primary', onclick: () => mark('known')}, 'Know it'),
+    h('button', {type:'button', class:'btn', onclick: () => move(1)}, 'Next'),
+    h('span', {class:'spacer'}),
+    h('button', {type:'button', class:'btn', onclick: () => { F.order = shuffle(CARDS.map(x => x.id)); F.idx = 0; F.flipped = false; save(); render(); }}, 'Shuffle'),
+    h('button', {type:'button', class:'btn', onclick: () => { F.order = null; F.idx = 0; F.flipped = false; save(); render(); }}, 'Original order'));
+  root.append(cardBtn, ctr);
+  flashKeys = {move, mark};
+}
+let flashKeys = null;
+document.addEventListener('keydown', e => {
+  if ((S.view || 'mock') !== 'flash' || !flashKeys || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('input, textarea, select')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); flashKeys.move(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); flashKeys.move(-1); }
+  else if (e.key === 'k' || e.key === 'K') flashKeys.mark('known');
+  else if (e.key === 'a' || e.key === 'A') flashKeys.mark('again');
+});
+
+/* ---------- Progress ---------- */
+function viewProgress(root) {
+  const answered = Object.entries(S.answers).filter(([id, a]) => QI[id] && a.score != null);
+  const p = h('section', {class:'panel'}, h('h2', null, 'Progress'),
+    h('p', null, 'Saved in this browser (localStorage)' + (storageOk ? '.' : ': storage is unavailable, so progress will not persist.')));
+  const tb = h('tbody', null,
+    h('tr', null, h('td', null, 'Mock exam (best)'), h('td', {class:'num'}, S.best.mock == null ? '–' : S.best.mock + ' / 50')),
+    ...SETS.map(s => h('tr', null, h('td', null, 'Practice: ' + s.label + ' (best)'), h('td', {class:'num'}, S.best.practice[s.id] == null ? '–' : S.best.practice[s.id] + '%'))),
+    h('tr', null, h('td', null, 'Flashcards known (best)'), h('td', {class:'num'}, (S.best.flash || 0) + ' / ' + CARDS.length)),
+    h('tr', null, h('td', null, 'Questions with a marked answer'), h('td', {class:'num'}, answered.length + ' / ' + BANK.length)));
+  p.append(h('table', null, h('thead', null, h('tr', null, h('th', null, 'Item'), h('th', {class:'num'}, 'Value'))), tb));
+  root.append(p);
+  const rv = h('section', {class:'panel'}, h('h2', null, 'Marked for review later (' + S.review.length + ')'));
+  if (!S.review.length) rv.append(h('p', {class:'muted'}, 'None.'));
+  else {
+    const ul = h('ul');
+    S.review.filter(id => QI[id]).forEach(id => { const q = QI[id];
+      ul.append(h('li', null, 'Slot Q' + q.slot + ' · ' + secOf(q.slot).name + ' · ', h('span', {html: fmt(q.title || q.prompt).slice(0, 400)}))); });
+    rv.append(ul, h('button', {type:'button', class:'btn primary', onclick: () => { S.prac = {set:'review', idx:0}; setView('practice'); }}, 'Practise these'));
+  }
+  root.append(rv);
+  root.append(h('section', {class:'panel'}, h('h2', null, 'Reset'),
+    h('button', {type:'button', class:'btn danger', onclick: () => { if (confirm('Delete all saved answers, best scores, review marks and flashcard progress?')) { try { localStorage.removeItem(KEY); } catch (e) {} S = loadState(); render(); say('Progress reset.'); } }}, 'Reset all progress')));
+}
+
+/* ---------- theme + boot ---------- */
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme() {
+  const t = S.theme || 'auto';
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = 'Theme: ' + t;
+}
+themeBtn.addEventListener('click', () => { S.theme = ({auto:'light', light:'dark', dark:'auto'})[S.theme || 'auto']; save(); applyTheme(); });
+document.querySelectorAll('nav.tabs [data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+applyTheme();
+validateBank();
+render();
+</script>
+</body>
+</html>
